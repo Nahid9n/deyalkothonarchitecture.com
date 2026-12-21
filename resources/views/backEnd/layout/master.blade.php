@@ -24,6 +24,8 @@
 
     <!-- Theme Config js (Require in all Page) -->
     <script src="{{asset('/')}}Backend/assets/js/config.min.js"></script>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/summernote/0.8.18/summernote-lite.min.css" rel="stylesheet">
 </head>
 
 <body>
@@ -207,7 +209,8 @@
         });
     });
 </script>
-
+<!-- SweetAlert2 CDN (যদি লেআউটে না থাকে তবেই রাখুন) -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 @if(session('success'))
     <script>
         Swal.fire({
@@ -231,8 +234,14 @@
     </script>
 @endif
 @stack('js')
+<script src="{{asset('/')}}Backend/assets/js/summernote.min.js"></script>
+<script>
+    $('.summernote').summernote({
+        height: 200
+    });
+</script>
 </body>
 
 
-<!-- Mirrored from techzaa.in/lahomes/admin/index.html by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 17 Nov 2025 16:44:56 GMT -->
+<!-- Mirrored from techzaa.in/lahomes/admin/{{route('home')}} by HTTrack Website Copier/3.x [XR&CO'2014], Mon, 17 Nov 2025 16:44:56 GMT -->
 </html>
