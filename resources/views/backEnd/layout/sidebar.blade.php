@@ -60,6 +60,12 @@
                     </a>
                 </li>
             @endcan
+            <li class="nav-item">
+                <a class="nav-link" href="{{route('admin.client.index')}}">
+                    <span class="nav-icon"><i class="ri-briefcase-fill"></i></span>
+                    <span class="nav-text">Client Projects</span>
+                </a>
+            </li>
             @can('team.list')
                 <li class="nav-item">
                     <a class="nav-link" href="{{route('admin.team.index')}}">

@@ -1,0 +1,18 @@
+/* Glassy, modern admin theme. Remove the <link> in master.blade.php to revert. */
+:root{--glass:rgba(255,255,255,.62);--glass-line:rgba(255,255,255,.75);--glass-shadow:0 8px 32px rgba(31,41,90,.12);--accent:#4f46e5;--accent-2:#0ea5e9}
+html[data-bs-theme=dark]{--glass:rgba(24,30,48,.62);--glass-line:rgba(255,255,255,.09);--glass-shadow:0 8px 32px rgba(0,0,0,.4)}
+body{background:radial-gradient(circle at 10% 10%,rgba(99,102,241,.28),transparent 40%),radial-gradient(circle at 90% 20%,rgba(14,165,233,.25),transparent 40%),radial-gradient(circle at 50% 100%,rgba(236,72,153,.16),transparent 45%),var(--bs-body-bg);background-attachment:fixed}
+.wrapper,.page-content{background:transparent!important}
+.card,.app-topbar,.topbar,.main-nav,.app-sidebar,.modal-content,.dropdown-menu,.offcanvas,.footer{background:var(--glass)!important;backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border:1px solid var(--glass-line)!important;box-shadow:var(--glass-shadow)}
+.card,.modal-content{border-radius:18px}
+.card{transition:transform .2s,box-shadow .2s}
+.card:hover{box-shadow:0 14px 40px rgba(31,41,90,.18)}
+.card-header,.card-footer,.table>:not(caption)>*>*{background:transparent!important}
+.btn{border-radius:10px;font-weight:600}
+.btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent-2));border:0}
+.btn-primary:hover{filter:brightness(1.08)}
+.form-control,.form-select{border-radius:10px;background-color:var(--glass)}
+.form-control:focus,.form-select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,70,229,.18)}
+.nav-link{border-radius:10px;transition:background .2s}
+.main-nav .nav-link:hover,.app-sidebar .nav-link:hover{background:rgba(79,70,229,.12)}
+.table tbody tr:hover>*{background:rgba(79,70,229,.06)!important}

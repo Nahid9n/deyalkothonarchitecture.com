@@ -50,7 +50,7 @@ class HomeController extends Controller
             $view = '';
             foreach ($articles as $article) {
                 // dynamic string output banano hocche loop loop kore layout standard rekhe
-                $view .= '<div class="col-md-6 col-lg-4 reveal article-item">' .
+                $view .= '<div class="col-xl-4 col-md-6 article-item">' .
                     view('frontEnd.component.articleCard', compact('article'))->render() .
                     '</div>';
             }
@@ -123,6 +123,14 @@ class HomeController extends Controller
         $services = Service::where('status',1)->get();
         $team = \App\Models\Team::visible()->where('slug',$slug)->firstOrFail();
         return view('frontEnd.team.details',compact('services','team'));
+    }
+    public function clients(){
+        $projects = \App\Models\ClientProject::where('status',1)->orderBy('serial')->latest()->paginate(12);
+        return view('frontEnd.clients.index',compact('projects'));
+    }
+    public function clientDetails($slug){
+        $project = \App\Models\ClientProject::with('images')->where('status',1)->where('slug',$slug)->firstOrFail();
+        return view('frontEnd.clients.details',compact('project'));
     }
     public function contact(){
         $services = Service::where('status',1)->get();

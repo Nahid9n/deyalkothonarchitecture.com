@@ -1,170 +1,31 @@
 @extends('frontEnd.layout.app')
 @section('title','Contact Us')
 @section('body')
-    <section class="product-hero">
-        <div class="container">
-            <div class="text-center mb-5 reveal">
-                <span class="eyebrow">Contact Us</span>
-                <h1 class="section-title">Let's start a conversation</h1>
-                <p class="text-muted-2 mx-auto" style="max-width:640px">Questions about our products, partnerships or support? Our team responds within one business day.</p>
-            </div>
-
-            <div class="row g-4 mb-5">
-                <div class="col-md-4 reveal">
-                    <div class="contact-card text-center">
-                        <div class="icon mx-auto">
-                            <i class="fa-solid fa-envelope"></i>
-                        </div>
-                        <h5>Email</h5>
-                        <p class="text-muted-2 mb-0">{{$web_setting->email}}</p>
-                        <p class="text-muted-2 mb-0">{{$web_setting->email_2}}</p>
-                    </div>
-                </div>
-                <div class="col-md-4 reveal">
-                    <div class="contact-card text-center">
-                        <div class="icon mx-auto">
-                            <i class="fa-solid fa-phone"></i>
-                        </div>
-                        <h5>Phone</h5>
-                        <p class="text-muted-2 mb-0">{{$web_setting->phone}}</p>
-                        <p class="text-muted-2 mb-0">{{$web_setting->phone_2}}</p>
-                    </div>
-                </div>
-                <div class="col-md-4 reveal">
-                    <div class="contact-card text-center">
-                        <div class="icon mx-auto">
-                            <i class="fa-solid fa-location-dot"></i>
-                        </div>
-                        <h5>Office</h5>
-                        <p class="text-muted-2 mb-0">{{ $web_setting->address }}</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row g-5">
-                <div class="col-lg-7 reveal">
-                    <div class="contact-card">
-
-                        <div class="text-center mb-4">
-                            <h3 class="mb-4">Request A Quote</h3>
-                            <small class="text-muted">* Indicates a required field</small>
-                        </div>
-                        <form id="contactFormSubmit" action="{{ route('contact.submit') }}" method="post">
-                            @csrf
-                            <div class="row g-3">
-                                <!-- First Name & Last Name -->
-                                <div class="col-md-6">
-                                    <label class="form-label fw-semibold text-secondary small">First Name*</label>
-                                    <input name="first_name" type="text" class="form-control bg-light border-0 py-2" placeholder="ex. Jane" required>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="form-label fw-semibold text-secondary small">Last Name*</label>
-                                    <input name="last_name" type="text" class="form-control bg-light border-0 py-2" placeholder="ex. Smith" required>
-                                </div>
-
-                                <!-- Email & Phone -->
-                                <div class="col-md-6">
-                                    <label class="form-label fw-semibold text-secondary small">Email*</label>
-                                    <input name="email" type="email" class="form-control bg-light border-0 py-2" placeholder="ex. jane.smith@example.com" required>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="form-label fw-semibold text-secondary small">Phone Number*</label>
-                                    <input name="phone" type="tel" class="form-control bg-light border-0 py-2" placeholder="(555) 555-5555" required>
-                                </div>
-
-                            {{--<!-- SMS Checkbox Opt-in -->
-                            <div class="col-12 my-3">
-                                <div class="form-check d-flex align-items-start gap-2">
-                                    <input class="form-check-input mt-1" type="checkbox" name="sms_opt_in" id="smsOptIn" value="1">
-                                    <label class="form-check-label text-muted" style="font-size: 11px; line-height: 1.4;" for="smsOptIn">
-                                        <strong>Yes! You can text me service reminders and other messages.</strong><br>
-                                        By checking this box, I agree to opt in to receive automated SMS messages. Message data rates may apply. View <a href="#" class="text-decoration-underline text-dark">Terms</a> and <a href="#" class="text-decoration-underline text-dark">Privacy Policy</a>.
-                                    </label>
-                                </div>
-                            </div>--}}
-
-                            <!-- Zip Code -->
-                                <div class="col-md-6">
-                                    <label class="form-label fw-semibold text-secondary small">Zip Code*</label>
-                                    <input name="zip_code" type="text" class="form-control bg-light border-0 py-2" placeholder="ex. 95765" required>
-                                </div>
-                                <div class="col-md-6"></div>
-
-                                <!-- Street & Suite Address -->
-                                <div class="col-md-7">
-                                    <label class="form-label fw-semibold text-secondary small">Street Address*</label>
-                                    <input name="street_address" type="text" class="form-control bg-light border-0 py-2" placeholder="ex. 1234 Example St, New York" required>
-                                </div>
-                                <div class="col-md-5">
-                                    <label class="form-label fw-semibold text-secondary small">Apartment/Suite (optional)</label>
-                                    <input name="apartment" type="text" class="form-control bg-light border-0 py-2" placeholder="Apt 123, Suite A">
-                                </div>
-
-                                <!-- Service / Type of Cleaning (Dynamic Loop formatted as Radio/Select style) -->
-                                <div class="col-12">
-                                    <label class="form-label fw-semibold text-secondary small d-block">Type of Interest / Service*</label>
-                                    <div class="d-flex flex-wrap gap-3">
-                                        @foreach($services as $key => $service)
-                                            <div class="form-check">
-                                                <input class="form-check-input" type="radio" name="interest" id="service_{{$service->id}}" value="{{$service->id}}" {{ $key == 0 ? 'checked' : '' }}>
-                                                <label class="form-check-label text-secondary" for="service_{{$service->id}}">
-                                                    {{$service->name}}
-                                                </label>
-                                            </div>
-                                        @endforeach
-                                    </div>
-                                </div>
-
-                                <!-- Frequency (Additional static field from image) -->
-                                <div class="col-12">
-                                    <label class="form-label fw-semibold text-secondary small d-block">Frequency*</label>
-                                    <div class="d-flex gap-3">
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="frequency" id="freqRecurring" value="Recurring" checked>
-                                            <label class="form-check-label text-secondary" for="freqRecurring">Recurring</label>
-                                        </div>
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="frequency" id="freqOneTime" value="One-Time">
-                                            <label class="form-check-label text-secondary" for="freqOneTime">One-Time Clean</label>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Message (Retained for contact detail flexability) -->
-                                <div class="col-12">
-                                    <label class="form-label fw-semibold text-secondary small">Additional Message/Notes</label>
-                                    <textarea name="message" class="form-control bg-light border-0" rows="3" placeholder="Tell us more about your requirements..."></textarea>
-                                </div>
-
-                                <!-- Form Buttons -->
-                                <div class="col-12 d-flex align-items-center gap-3 mt-4">
-                                    <button id="submitBtn" class="btn fw-bold px-4 py-2 text-white d-flex align-items-center" type="submit" style="background-color: #1a2b4c; border-radius: 6px;">
-                                        <span id="btnText">Submit and Continue <i class="fa-solid fa-chevron-right ms-2 fs-6"></i></span>
-                                        <span id="btnSpinner" class="d-none">
-                                                    <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Sending...
-                                                </span>
-                                    </button>
-                                    <a href="javascript:history.back()" class="text-decoration-none fw-semibold ps-2" style="color: #e62a5a;">Back</a>
-                                    <span id="formMsg" class="text-success d-none ms-auto"><i class="fa-solid fa-circle-check me-1"></i> Sent!</span>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-                <div class="col-lg-5 reveal">
-                    <div class="rounded-4 overflow-hidden shadow-sm" style="height:100%;min-height:420px">
-                        {!! $web_setting->google_map !!}
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Global Loader Overlay -->
-    <div id="globalLoader" class="d-none justify-content-center align-items-center" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.7); z-index: 999999;">
-        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
-            <span class="visually-hidden">Loading...</span>
-        </div>
-    </div>
+@php $setting = \App\Models\WebSetting::first(); @endphp
+<div class="page-header parallaxie"><div class="container"><div class="page-header-box"><h1 class="text-anime-style-3">Contact Us</h1></div></div></div>
+<div class="page-contact-us"><div class="container"><div class="row">
+<div class="col-xl-5"><div class="contact-us-box"><div class="contact-us-box-content"><h3>Get In Touch</h3><p>Tell us about your project or ask for a consultation.</p></div>
+<div class="contact-info-list">
+<div class="contact-info-item"><div class="icon-box"><img src="{{ asset('Frontend/images/icon-phone-accent.svg') }}" alt=""></div><div class="contact-info-item-content"><h3>Phone Number</h3><p>{{ $setting->phone ?? '' }}</p></div></div>
+<div class="contact-info-item"><div class="icon-box"><img src="{{ asset('Frontend/images/icon-mail-accent.svg') }}" alt=""></div><div class="contact-info-item-content"><h3>Email Address</h3><p>{{ $setting->email ?? '' }}</p></div></div>
+<div class="contact-info-item"><div class="icon-box"><img src="{{ asset('Frontend/images/icon-location-accent.svg') }}" alt=""></div><div class="contact-info-item-content"><h3>Our Location</h3><p>{{ $setting->address ?? '' }}</p></div></div>
+</div></div></div>
+<div class="col-xl-7"><div class="contact-us-form"><div class="section-title"><h2>Send Us A Message</h2></div>
+<div class="contact-form"><form id="contactFormSubmit" action="{{ route('contact.submit') }}" method="post">@csrf<div class="row">
+<div class="form-group col-md-6 mb-4"><label class="form-label">First Name *</label><input type="text" name="first_name" class="form-control" required></div>
+<div class="form-group col-md-6 mb-4"><label class="form-label">Last Name *</label><input type="text" name="last_name" class="form-control" required></div>
+<div class="form-group col-md-6 mb-4"><label class="form-label">Email Address *</label><input type="email" name="email" class="form-control" required></div>
+<div class="form-group col-md-6 mb-4"><label class="form-label">Phone Number *</label><input type="tel" name="phone" class="form-control" required></div>
+<div class="form-group col-md-6 mb-4"><label class="form-label">Street Address *</label><input type="text" name="street_address" class="form-control" required></div>
+<div class="form-group col-md-3 mb-4"><label class="form-label">Apartment</label><input type="text" name="apartment" class="form-control" ></div>
+<div class="form-group col-md-3 mb-4"><label class="form-label">Zip Code *</label><input type="text" name="zip_code" class="form-control" required></div>
+<div class="col-12 mb-4"><label class="form-label d-block">Service *</label>@foreach($services as $key => $service)<label class="me-3"><input type="radio" name="interest" value="{{ $service->id }}" @checked($key == 0)> {{ $service->name }}</label>@endforeach</div>
+<div class="col-12 mb-4"><label class="form-label d-block">Frequency *</label><label class="me-3"><input type="radio" name="frequency" value="Recurring" checked> Recurring</label><label><input type="radio" name="frequency" value="One-Time"> One-Time</label></div>
+<div class="form-group col-12 mb-4"><label class="form-label">Message</label><textarea name="message" class="form-control" rows="5"></textarea></div>
+<div class="col-12 mb-4"><label><input type="checkbox" name="sms_opt_in" value="1"> Send me SMS updates</label></div>
+<div class="col-12"><button type="submit" id="submitBtn" class="btn-default"><span id="btnText">Submit Message</span><span id="btnSpinner" class="d-none">Sending...</span></button></div>
+</div></form></div></div></div>
+</div></div></div>
 @endsection
 @push('js')
     <!-- jQuery CDN (যদি লেআউটে মিসিং থাকে তার জন্য ব্যাকআপ) -->

@@ -21,6 +21,8 @@ Route::get('/cc', function () {
 Route::get('/', [\App\Http\Controllers\HomeController::class,'index'])->name('home');
 Route::get('/team', [\App\Http\Controllers\HomeController::class,'team'])->name('team');
 Route::get('/team/{slug}', [\App\Http\Controllers\HomeController::class,'teamDetails'])->name('team.details');
+Route::get('/clients', [\App\Http\Controllers\HomeController::class,'clients'])->name('clients');
+Route::get('/clients/{slug}', [\App\Http\Controllers\HomeController::class,'clientDetails'])->name('clients.details');
 Route::get('/contact-us', [\App\Http\Controllers\HomeController::class,'contact'])->name('contact');
 Route::get('/about-us', [\App\Http\Controllers\HomeController::class,'about'])->name('about');
 Route::get('/service', [\App\Http\Controllers\HomeController::class,'services'])->name('services');
@@ -122,6 +124,12 @@ Route::prefix('admin')->group(function () {
         Route::get('/role-permission/edit/{id}', [RolePermissionController::class,'edit'])->name('admin.role.permission.edit');
         Route::post('/role-permission/update/{id}', [RolePermissionController::class,'update'])->name('admin.role.permission.update');
         Route::post('/role-permission/delete', [RolePermissionController::class,'delete'])->name('admin.role.permission.delete');
+
+        Route::controller(Admin\ClientProjectController::class)->group(function () {
+            Route::get('/clients', 'index')->name('admin.client.index');
+            Route::post('/clients/save/{id?}', 'save')->name('admin.client.save');
+            Route::delete('/clients/{id}', 'destroy')->name('admin.client.delete');
+        });
 
         // Message
         Route::get('/messages', [\App\Http\Controllers\MessageController::class, 'index'])->name('admin.message');

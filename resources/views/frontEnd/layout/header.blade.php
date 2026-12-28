@@ -3,30 +3,16 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-7 col-md-6">
-                <!-- Topbar Contact Information Start -->
-                <div class="topbar-contact-info">
-                    <ul>
-                        <li><img src="{{asset('/Frontend/')}}/images/icon-phone-white.svg" alt=""> <a href="tel:123456789">+(123) 456-789</a></li>
-                        <li><img src="{{asset('/Frontend/')}}/images/icon-mail-white.svg" alt=""> <a href="mailto:info@domainname.com">info@domainname.com</a></li>
-                    </ul>
-                </div>
-                <!-- Topbar Contact Information End -->
-            </div>
-
-            <div class="col-lg-5 col-md-6">
-                <!-- Topbar Social Links Start -->
-                <div class="topbar-social-links">
-                    <ul>
-                        <li><a href="#"><i class="fa-brands fa-instagram"></i>Instagram</a></li>
-                        <li><a href="#"><i class="fa-brands fa-facebook-f"></i>Facebook</a></li>
-                        <li><a href="#"><i class="fa-brands fa-dribbble"></i>Dribbble</a></li>
-                    </ul>
-                </div>
-                <!-- Topbar Social Links End -->
-            </div>
-        </div>
-    </div>
-</div>
+                <div class="topbar-contact-info"><ul>
+@if($web_setting?->phone)<li><img src="{{ asset('Frontend/images/icon-phone-white.svg') }}" alt=""> <a href="tel:{{ preg_replace('/[^0-9+]/','',$web_setting->phone) }}">{{ $web_setting->phone }}</a></li>@endif
+@if($web_setting?->email)<li><img src="{{ asset('Frontend/images/icon-mail-white.svg') }}" alt=""> <a href="mailto:{{ $web_setting->email }}">{{ $web_setting->email }}</a></li>@endif
+@if($web_setting?->header_top_text)<li>{{ $web_setting->header_top_text }}</li>@endif
+</ul></div></div>
+<div class="col-lg-5 col-md-6"><div class="topbar-social-links"><ul>
+@foreach(['facebook'=>'facebook-f','linkedin'=>'linkedin-in','youtube'=>'youtube','twitter'=>'x-twitter'] as $key=>$icon)
+@if($web_setting?->$key)<li><a href="{{ $web_setting->$key }}" target="_blank" rel="noopener"><i class="fa-brands fa-{{ $icon }}"></i>{{ ucfirst($key) }}</a></li>@endif
+@endforeach
+</ul></div></div></div></div></div>
 <!-- Topbar Section End -->
 @php
     $services = \App\Models\Service::where('status',1)->whereNull('parent_id')->latest()->get();
@@ -65,7 +51,8 @@
                                 </ul>
                             </li>
                             <li class="nav-item"><a class="nav-link" href="{{route('project.gallery')}}">Project Gallery</a></li>
-                            <li class="nav-item"><a class="nav-link" href="{{route('articles')}}">Clients</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{route('clients')}}">Clients</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{route('articles')}}">Articles</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{route('team')}}">Teams</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{route('contact')}}">Contact Us</a></li>
                         </ul>
