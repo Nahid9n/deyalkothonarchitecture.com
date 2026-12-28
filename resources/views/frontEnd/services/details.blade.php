@@ -1,193 +1,187 @@
 @extends('frontEnd.layout.app')
 @section('title', $service->name)
 @section('body')
-    <section class="py-4 bg-soft border-bottom">
+    <!-- Page Header Section Start -->
+    <div class="page-header parallaxie">
         <div class="container">
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb mb-0">
-                    <li class="breadcrumb-item"><a href="{{ route('home') }}" class="text-decoration-none">Home</a></li>
-                    <li class="breadcrumb-item"><a href="#" class="text-decoration-none">Services</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">{{ $service->name }}</li>
-                </ol>
-            </nav>
-        </div>
-    </section>
-
-    <section class="py-5">
-        <div class="container">
-            <div class="row g-4">
-
-                <div class="col-lg-4 col-md-5 order-lg-1 order-2">
-                    <div class="card border-0 shadow-sm rounded-4 p-3 sticky-top" style="top: 100px; z-index: 10;">
-                        <h5 class="fw-bold mb-3 px-2 text-brand">Our Services</h5>
-                        <div class="list-group list-group-flush custom-service-list">
-                            {{-- Database internal loop layout update dynamically handled via controllers sharing all services data variable like $all_services --}}
-                            @isset($services)
-                                @foreach($services as $item)
-                                    <a href="{{ route('service.details', $item->slug) }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center rounded-3 {{ $service->id == $item->id ? 'active bg-brand border-0' : 'border-0 bg-light-hover' }} py-3 mb-2">
-
-                                        <span>
-                                            <i class="fa-solid fa-bolt me-2 me-2"></i>
-                                            {{ $item->name }}
-                                        </span>
-
-                                        <i class="fa-solid fa-chevron-right small {{ $service->id == $item->id ? '' : 'text-muted' }}"></i>
-                                    </a>
-                                @endforeach
-                            @else
-                                {{-- Default fallback if sidebar iteration is not assigned --}}
-                                <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center rounded-3 active bg-brand border-0 py-3 mb-2">
-                                    <span><i class="{{ $service->icon_class }} me-2"></i> {{ $service->name }}</span>
-                                    <i class="fa-solid fa-chevron-right small"></i>
-                                </a>
-                            @endisset
-                        </div>
-
-                        <div class="glass p-4 text-center mt-4 text-white rounded-4" style="background: linear-gradient(135deg, #0f4c81, #00aeef);">
-                            <h6 class="fw-bold mb-2">{{ $service->cta_title ?? 'Need Urgent Repair?' }}</h6>
-                            <p class="small opacity-90 mb-3">{{ $service->cta_subtitle ?? '24/7 Professional emergency support at your doorstep.' }}</p>
-                            <a href="tel:{{ $service->phone ?? '' }}" class="btn btn-light btn-sm w-100 rounded-pill fw-semibold"> <i class="fa-solid fa-phone me-2"></i> Call Now</a>
-                        </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <!-- Page Header Box Start -->
+                    <div class="page-header-box">
+                        <h1 class="text-anime-style-3" data-cursor="-opaque">{{ $service->name }}</h1>
+                        <nav class="wow fadeInUp">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="{{ route('home') }}">home</a></li>
+                                <li class="breadcrumb-item"><a href="{{route('services')}}">Services</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">{{ $service->name }}</li>
+                            </ol>
+                        </nav>
                     </div>
-                </div>
-
-                <div class="col-lg-8 col-md-7 order-lg-2 order-1 reveal">
-                    <div class="">
-                        <h1 class="fw-bold mb-3 text-dark" style="font-size: 32px">{{ $service->page_title }}</h1>
-                    </div>
-                    <div class="mb-4">
-                        {{-- Cover Image Dynamic Asset Path Checker --}}
-                        <img src="{{ $service->hero_image ? asset($service->hero_image) : asset('Frontend/images/device.jpg') }}" class="img-fluid rounded-4 shadow-sm w-100" style="max-height: 400px; object-fit: cover;" alt="{{ $service->name }}"/>
-                    </div>
-
-                    <p class="lead">{{ $service->short_description }}</p>
-
-                    {{-- Long Description parsing safe raw HTML rendering --}}
-                    <div class="text-muted-2 entry-content" align="justify">
-                        {!! $service->long_description !!}
-                    </div>
-
-                    @if($service->gallery && $service->gallery->count() > 0)
-                        <h4 class="fw-bold mt-5 mb-4"><i class="fa-solid fa-images text-brand me-2"></i>{{ $service->gallery_title ?? 'Work Portfolio Gallery' }}</h4>
-                        <div class="row g-3" id="dynamic-gallery">
-                            @foreach($service->gallery as $index => $img)
-                                <div class="col-sm-4 col-6">
-                                    {{-- Cursor pointer design styling logic tracking index pointer --}}
-                                    <div class="overflow-hidden rounded-3 shadow-sm border h-100 position-relative gallery-item" style="cursor: pointer;" data-index="{{ $index }}" data-src="{{ asset($img->image_path) }}">
-                                        <img src="{{ asset($img->image_path) }}" class="img-fluid w-100 h-100 object-fit-cover" style="min-height: 150px;" alt="Gallery">
-                                    </div>
-                                </div>
-                            @endforeach
-                        </div>
-
-                        <div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true" style="background: rgba(0,0,0,0.85);">
-                            <div class="modal-dialog modal-dialog-centered modal-lg position-relative">
-                                <div class="modal-content bg-transparent border-0 text-end">
-                                    <button type="button" class="btn-close btn-close-white ms-auto mb-2 fs-5" data-bs-dismiss="modal" aria-label="Close"></button>
-
-                                    <div class="modal-body p-0 position-relative d-flex align-items-center justify-content-center">
-
-                                        <button class="btn btn-dark rounded-circle position-absolute start-0 m-3 d-flex align-items-center justify-content-center gallery-nav-btn" id="prev-gallery-btn" style="width: 45px; height: 45px; opacity: 0.8; z-index: 1050;">
-                                            <i class="fa-solid fa-chevron-left text-white fs-5"></i>
-                                        </button>
-
-                                        <img id="gallery-modal-img" src="" class="img-fluid rounded-3 shadow-lg" style="max-height: 80vh; object-fit: contain;" alt="Enlarged View">
-
-                                        <button class="btn btn-dark rounded-circle position-absolute end-0 m-3 d-flex align-items-center justify-content-center gallery-nav-btn" id="next-gallery-btn" style="width: 45px; height: 45px; opacity: 0.8; z-index: 1050;">
-                                            <i class="fa-solid fa-chevron-right text-white fs-5"></i>
-                                        </button>
-
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    @endif
-
-                    @if($service->items && $service->items->count() > 0)
-                        <h4 class="fw-bold mt-5 mb-3">
-                            <i class="fa-solid fa-gear text-brand me-2"></i>{{ $service->features_title ?? 'Transparent Pricing' }}
-                        </h4>
-                        <div class="table-responsive">
-                            <table class="table table-bordered align-middle text-start">
-                                <tbody>
-                                @foreach($service->items as $item)
-                                    <tr>
-                                        <td>
-                                            <div class="fw-semibold text-dark">{{ $item->title }}</div>
-                                        </td>
-                                        <td class="fw-bold text-brand">
-                                            @if($item->description)
-                                                <small class="text-muted d-block mt-1" style="font-size: 12px; line-height: 1.4;">
-                                                    {{ $item->description }}
-                                                </small>
-                                            @endif
-                                        </td>
-                                    </tr>
-                                @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    @endif
-                    @if($service->pricings && $service->pricings->count() > 0)
-                        <h4 class="fw-bold mt-5 mb-3"><i class="fa-solid fa-tags text-brand me-2"></i>{{ $service->pricing_title ?? 'Transparent Pricing' }}</h4>
-                        <div class="table-responsive">
-                            <table class="table table-bordered align-middle text-start">
-                                <thead class="bg-soft">
-                                <tr>
-                                    <th style="width: 50%">Service Scope</th>
-                                    <th>Estimated Rate</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @foreach($service->pricings as $pricing)
-                                    <tr>
-                                        <td>{{ $pricing->scope_name }}</td>
-                                        <td class="fw-bold text-brand">{{ $pricing->estimated_rate ?? 'Quote Required' }}</td>
-                                    </tr>
-                                @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    @endif
-                    @if($service->faqs)
-                        @if(is_array($service->faqs) && count($service->faqs) > 0)
-                            <h4 class="fw-bold mt-5 mb-4"><i class="fa-solid fa-circle-question text-brand me-2"></i>{{ $service->faq_title ?? 'Frequently Asked Questions' }}</h4>
-                            <div class="accordion" id="faqAccordion">
-                                @foreach($service->faqs as $index => $faq)
-                                    <div class="accordion-item border rounded-3 mb-2 overflow-hidden">
-                                        <h2 class="accordion-header" id="heading{{ $index }}">
-                                            <button class="accordion-button fw-bold {{ $index == 0 ? '' : 'collapsed' }}" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ $index }}" aria-expanded="{{ $index == 0 ? 'true' : 'false' }}" aria-controls="collapse{{ $index }}">
-                                                {{ $faq['question'] }}
-                                            </button>
-                                        </h2>
-                                        <div id="collapse{{ $index }}" class="accordion-collapse collapse {{ $index == 0 ? 'show' : '' }}" aria-labelledby="heading{{ $index }}" data-bs-parent="#faqAccordion">
-                                            <div class="accordion-body text-muted-2">
-                                                {{ $faq['answer'] }}
-                                            </div>
-                                        </div>
-                                    </div>
-                                @endforeach
-                            </div>
-                        @endif
-                    @endif
-
-                    <div class="card border-0 bg-brand text-white p-4 p-md-5 rounded-4 mt-5">
-                        <div class="row align-items-center">
-                            <div class="col-md-8">
-                                <h4 class="fw-bold mb-2 text-white">Ready to book an elite technician?</h4>
-                                <p class="mb-md-0 opacity-90 small">Get transparent estimations and dynamic execution timelines tailored to your structure.</p>
-                            </div>
-                            <div class="col-md-4 text-md-end">
-                                <a href="{{ route('contact') }}" class="btn btn-light rounded-pill px-4 py-2 fw-semibold shadow-sm">Get Free Quote <i class="fa-solid fa-arrow-right ms-1"></i></a>
-                            </div>
-                        </div>
-                    </div>
-
+                    <!-- Page Header Box End -->
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+    <!-- Page Header Section End -->
 
+    <!-- Scrolling Ticker Section Start -->
+    @include('frontEnd.component.scrollingService',[ 'services' => $services ])
+    <!-- Scrolling Ticker Section End -->
+
+    <!-- Page Service Single Start -->
+    <div class="page-service-single">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4">
+                    <!-- Page Single Sidebar Start -->
+                    <div class="page-single-sidebar">
+                        <!-- Page Category List Start -->
+                        <div class="page-category-list wow fadeInUp">
+                            <h3>Explore Our Services</h3>
+                            <ul>
+                                @foreach($services as $service)
+                                    <li><a href="{{route('service.details',$service->slug)}}">{{ $service->name }}</a></li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        <!-- Page Category List End -->
+
+                        <!-- Sidebar CTA Box Start -->
+                        <div class="sidebar-cta-box wow fadeInUp" data-wow-delay="0.25s">
+                            <!-- Icon Box Start -->
+                            <div class="icon-box">
+                                <img src="{{asset('/Frontend')}}/images/icon-phone-white.svg" alt="">
+                            </div>
+                            <!-- Icon Box End -->
+
+                            <!-- Sidebar CTA Content Start -->
+                            <div class="sidebar-cta-content">
+                                <h3>Contact Us Now!</h3>
+                                <p>Have a project in mind or need expert advice on architecture and interior design?</p>
+                                <h4>Call At: <a href="tel:{{$web_setting->phone}}">{{$web_setting->phone}}</a></h4>
+                            </div>
+                            <!-- Sidebar CTA Content End -->
+                        </div>
+                        <!-- Sidebar CTA Box End -->
+                    </div>
+                    <!-- Page Single Sidebar End -->
+                </div>
+
+                <div class="col-lg-8">
+                    <!-- Service Single Content Start -->
+                    <div class="service-single-content">
+                        <!-- Page Single image Start -->
+                        <div class="page-single-image">
+                            <figure class="image-anime reveal">
+                                <img src="{{asset($service->hero_image)}}" alt="">
+                            </figure>
+                        </div>
+                        <!-- Page Single image End -->
+
+                        <!-- Service Entry Start -->
+                        <div class="service-entry">
+                            <p class="wow fadeInUp">
+                                {{-- Service Details add korte hobe --}}
+                            </p>
+                        </div>
+                        <!-- Service Entry End -->
+
+                        <!-- Page Single FAQs Start -->
+                        <div class="page-single-faqs">
+                            <!-- Section Title Start -->
+                            <div class="section-title">
+                                <h2 class="text-anime-style-3" data-cursor="-opaque">Frequently Asked Questions</h2>
+                                <p class="wow fadeInUp">Our Frequently Asked Questions section provides quick answers to the most common queries about our services, process, and experience. Explore these insights to better understand how we work and what you can expect when partnering with us.</p>
+                            </div>
+                            <!-- Section Title End -->
+
+                            <!-- FAQ Accordion Start -->
+                            <div class="faq-accordion" id="faqaccordion">
+                                <!-- FAQ Item Start -->
+                                <div class="accordion-item wow fadeInUp">
+                                    <h2 class="accordion-header" id="heading1">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">
+                                            Q1. Can you work with my existing furniture or layout?
+                                        </button>
+                                    </h2>
+                                    <div id="collapse1" class="accordion-collapse collapse show" role="region" aria-labelledby="heading1" data-bs-parent="#faqaccordion">
+                                        <div class="accordion-body">
+                                            <p>Absolutely. We can incorporate your existing furniture, décor, and layout preferences into the new design to maintain continuity and budget efficiency.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- FAQ Item End -->
+
+                                <!-- FAQ Item Start -->
+                                <div class="accordion-item wow fadeInUp" data-wow-delay="0.2s">
+                                    <h2 class="accordion-header" id="heading2">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
+                                            Q2. What is the estimated cost for a design project?
+                                        </button>
+                                    </h2>
+                                    <div id="collapse2" class="accordion-collapse collapse" role="region" aria-labelledby="heading2" data-bs-parent="#faqaccordion">
+                                        <div class="accordion-body">
+                                            <p>Absolutely. We can incorporate your existing furniture, décor, and layout preferences into the new design to maintain continuity and budget efficiency.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- FAQ Item End -->
+
+                                <!-- FAQ Item Start -->
+                                <div class="accordion-item wow fadeInUp" data-wow-delay="0.4s">
+                                    <h2 class="accordion-header" id="heading3">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">
+                                            Q3. Do you offer both residential and commercial design services?
+                                        </button>
+                                    </h2>
+                                    <div id="collapse3" class="accordion-collapse collapse" role="region" aria-labelledby="heading3" data-bs-parent="#faqaccordion">
+                                        <div class="accordion-body">
+                                            <p>Absolutely. We can incorporate your existing furniture, décor, and layout preferences into the new design to maintain continuity and budget efficiency.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- FAQ Item End -->
+
+                                <!-- FAQ Item Start -->
+                                <div class="accordion-item wow fadeInUp" data-wow-delay="0.6s">
+                                    <h2 class="accordion-header" id="heading4">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4" aria-expanded="false" aria-controls="collapse4">
+                                            Q4. Will I be involved in selecting materials and finishes?
+                                        </button>
+                                    </h2>
+                                    <div id="collapse4" class="accordion-collapse collapse" role="region" aria-labelledby="heading4" data-bs-parent="#faqaccordion">
+                                        <div class="accordion-body">
+                                            <p>Absolutely. We can incorporate your existing furniture, décor, and layout preferences into the new design to maintain continuity and budget efficiency.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- FAQ Item End -->
+
+                                <!-- FAQ Item Start -->
+                                <div class="accordion-item wow fadeInUp" data-wow-delay="0.8s">
+                                    <h2 class="accordion-header" id="heading5">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5" aria-expanded="false" aria-controls="collapse5">
+                                            Q5. Can you handle end-to-end execution along with design?
+                                        </button>
+                                    </h2>
+                                    <div id="collapse5" class="accordion-collapse collapse" role="region" aria-labelledby="heading5" data-bs-parent="#faqaccordion">
+                                        <div class="accordion-body">
+                                            <p>Absolutely. We can incorporate your existing furniture, décor, and layout preferences into the new design to maintain continuity and budget efficiency.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- FAQ Item End -->
+                            </div>
+                            <!-- FAQ Accordion End -->
+                        </div>
+                        <!-- Page Single FAQs End -->
+                    </div>
+                    <!-- Service Single Content End -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Page Service Single End -->
 @endsection
 
 @push('css')
