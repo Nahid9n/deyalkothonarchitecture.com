@@ -34,57 +34,45 @@
     @endif
 
     <link rel="icon" type="image/png" href="{{ asset($web_setting->favicon_logo) }}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="{{asset('/')}}Frontend/css/styles.css">
-    <link rel="stylesheet" href="{{asset('/')}}Frontend/css/custom.css">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet">
+    <!-- Bootstrap Css -->
+    <link href="{{asset('/Frontend/')}}/css/bootstrap.min.css" rel="stylesheet" media="screen">
+    <!-- SlickNav Css -->
+    <link href="{{asset('/Frontend/')}}/css/slicknav.min.css" rel="stylesheet">
+    <!-- Swiper Css -->
+    <link rel="stylesheet" href="{{asset('/Frontend/')}}/css/swiper-bundle.min.css">
+    <!-- Font Awesome Icon Css-->
+{{--    <link href="{{asset('/Frontend/')}}/css/all.min.css" rel="stylesheet" media="screen">--}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+    <!-- Animated Css -->
+    <link href="{{asset('/Frontend/')}}/css/animate.css" rel="stylesheet">
+    <!-- Magnific Popup Core Css File -->
+    <link rel="stylesheet" href="{{asset('/Frontend/')}}/css/magnific-popup.css">
+    <!-- Mouse Cursor Css File -->
+    <link rel="stylesheet" href="{{asset('/Frontend/')}}/css/mousecursor.css">
+    <!-- Main Custom Css -->
+    <link href="{{asset('/Frontend/')}}/css/custom.css" rel="stylesheet" media="screen">
     @yield('css')
     @stack('css')
-<!-- Custom Style for Premium Look (নিচের ডিজাইনগুলো সুন্দর দেখানোর জন্য) -->
-    <style>
-        .premium-blog-card {
-            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-            background: #ffffff;
-            border: 1px solid rgba(0, 0, 0, 0.04) !important;
-        }
-        .premium-blog-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(15, 76, 129, 0.08) !important;
-        }
-        .img-zoom-container {
-            overflow: hidden;
-            position: relative;
-        }
-        .img-zoom-container img {
-            transition: transform 0.6s ease;
-        }
-        .premium-blog-card:hover .img-zoom-container img {
-            transform: scale(1.06);
-        }
-        .hover-brand {
-            transition: color 0.3s ease;
-        }
-        .premium-blog-card:hover .hover-brand {
-            color: #0f4c81 !important; /* বা আপনার থিম কালার */
-        }
-        .btn-arrow-icon i {
-            transition: transform 0.3s ease;
-        }
-        .premium-blog-card:hover .btn-arrow-icon i {
-            transform: translateX(5px);
-        }
-    </style>
-
+<!-- Head -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
 </head>
 <body>
+{{--<!-- Preloader Start -->
+<div class="preloader">
+    <div class="loading-container">
+        <div class="loading"></div>
+        <div id="loading-icon"><img src="images/loader.svg" alt=""></div>
+    </div>
+</div>
+<!-- Preloader End -->--}}
 
 @include('frontEnd.layout.header')
 
-<div style="margin-top: 50px">
+<div>
     @yield('body')
 </div>
 
@@ -187,10 +175,41 @@
         visibility: visible;
     }
 </style>
+
+<!-- Jquery Library File -->
+<script src="{{asset('/Frontend/')}}/js/jquery.min.js"></script>
+<!-- Bootstrap js file -->
+<script src="{{asset('/Frontend/')}}/js/bootstrap.min.js"></script>
+<!-- Validator js file -->
+<script src="{{asset('/Frontend/')}}/js/validator.min.js"></script>
+<!-- SlickNav js file -->
+<script src="{{asset('/Frontend/')}}/js/jquery.slicknav.js"></script>
+<!-- Swiper js file -->
+<script src="{{asset('/Frontend/')}}/js/swiper-bundle.min.js"></script>
+<!-- Counter js file -->
+<script src="{{asset('/Frontend/')}}/js/jquery.waypoints.min.js"></script>
+<script src="{{asset('/Frontend/')}}/js/counter.min.js"></script>
+<!-- Magnific js file -->
+<script src="{{asset('/Frontend/')}}/js/jquery.magnific-popup.min.js"></script>
+<!-- SmoothScroll -->
+<script src="{{asset('/Frontend/')}}/js/lenis.min.js"></script>
+<!-- Parallax js -->
+<script src="{{asset('/Frontend/')}}/js/parallaxie.js"></script>
+<!-- MagicCursor js file -->
+<script src="{{asset('/Frontend/')}}/js/gsap.min.js"></script>
+<script src="{{asset('/Frontend/')}}/js/magiccursor.js"></script>
+<!-- Text Effect js file -->
+<script src="{{asset('/Frontend/')}}/js/SplitText.min.js"></script>
+<script src="{{asset('/Frontend/')}}/js/ScrollTrigger.min.js"></script>
+<!-- YTPlayer js File -->
+<script src="{{asset('/Frontend/')}}/js/jquery.mb.YTPlayer.min.js"></script>
+<!-- Wow js file -->
+<script src="{{asset('/Frontend/')}}/js/wow.min.js"></script>
+<!-- Main Custom js file -->
+<script src="{{asset('/Frontend/')}}/js/function.js"></script>
+<!-- Before </body> -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="{{asset('/')}}Frontend/js/main.js"></script>
-<script src="{{asset('/')}}Backend/assets/js/sweetalert.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
 @yield('js')
 @stack('js')
 <script>

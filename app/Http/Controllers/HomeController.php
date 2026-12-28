@@ -6,6 +6,7 @@ use App\Mail\ContactMessageMail;
 use App\Mail\SenderConfirmationMail;
 use App\Models\AboutSetting;
 use App\Models\Article;
+use App\Models\Faq;
 use App\Models\Gallery;
 use App\Models\Message;
 use App\Models\Newsletter;
@@ -14,19 +15,24 @@ use App\Models\Slider;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
+use function Intervention\Image\first;
 
 class HomeController extends Controller
 {
     public function index(){
-        $sliders = Slider::orderBy('serial','asc')->where('status',1)->get();
+        $slider = Slider::first();
         $services = Service::with('items')->whereNull('parent_id')->latest()->where('status',1)->get()->take(6);
         $testimonials = Testimonial::latest()->where('status',1)->get();
         $articles = Article::latest()->where('status',1)->get()->take(3);
-        return view('frontEnd.home.index',compact('sliders','services','testimonials','articles'));
+        $aboutSetting = AboutSetting::first();
+        return view('frontEnd.home.index',compact('slider','services','testimonials','articles','aboutSetting'));
     }
     public function services(){
-        $services = Service::where('status',1)->whereNull('parent_id')->latest()->paginate(12);
-        return view('frontEnd.services.index',compact('services'));
+        $services = Service::where('status',1)->whereNull('parent_id')->latest()->get();
+        $faqs = Faq::where('is_show_home',0)->get();
+        $aboutSetting = AboutSetting::first();
+        $testimonials = Testimonial::where('status',1)->get();
+        return view('frontEnd.services.index',compact('services','faqs','aboutSetting','testimonials'));
     }
     public function serviceDetails($slug){
         $service = Service::where('slug',$slug)->with('seo','pricings','gallery')->first();
@@ -96,8 +102,12 @@ class HomeController extends Controller
         return response()->json([]);
     }
     public function about(){
+        $faqs = Faq::where('is_show_home',0)->get();
         $about = AboutSetting::first();
-        return view('frontEnd.about-us.index',compact('about'));
+        $testimonials = Testimonial::latest()->where('status',1)->get();
+        $services = Service::where('status',1)->whereNull('parent_id')->latest()->get();
+        $aboutSetting = AboutSetting::first();
+        return view('frontEnd.about-us.index',compact('about','testimonials','services','faqs','aboutSetting'));
     }
     public function projectGallery(){
         $galleries = Gallery::where('status',1)->get();

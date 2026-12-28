@@ -1,456 +1,1850 @@
 @extends('frontEnd.layout.app')
 
-@section('title', 'Premium Facility Management & Engineering Services | AquaNova')
+@section('title', 'Home Page')
 
 @section('body')
-    <!-- ================= PREMIUM CAROUSEL HERO MODULE ================= -->
-    <section id="hero-owl-wrapper" class="position-relative overflow-hidden w-100 py-5" style="">
-        <div class="owl-carousel owl-theme premium-hero-slider">
-            @foreach($sliders as $slider)
-            <div class="item hero-slide-item">
-                <div class="carousel-bg" style="background-image: linear-gradient(to right, rgba(0,0,0,0.88) 40%, rgba(0,0,0,0.4)), url('{{ asset($slider->image) }}');"></div>
-                <div class="container hero-container position-relative">
-                    <div class="row w-100 m-0">
-                        <div class="col-lg-8 p-0 text-start text-white animate-content-owl">
-                        <span class="chip mb-2 bg-brand-light text-white px-3 py-1.5 rounded-pill fs-xs fw-semibold border border-secondary shadow-sm d-inline-block">
-                            <i class="fa fa-spark text-warning me-2"></i> {{$slider->heading_top}}
-                        </span>
-                            <h2 class="fw-black mb-2 tracking-tight text-white hero-title">
-                                {{ $slider->heading_one }}
-                            </h2>
-                            <p class="lead text-white-50 mb-4 hero-desc">
-                                {!! $slider->description !!}
-                            </p>
-                            <div class="d-flex flex-column flex-sm-row gap-2 mt-3 hero-btn-group">
-                                <a href="{{$slider->button_one_url ? $slider->button_one_url : '#core-services'}}" class="btn btn-brand py-2.5 px-4 fw-semibold shadow-lg">{{ $slider->button_one ?? 'Hire Us' }}</a>
-                                <a href="{{ $slider->button_two_url }}" class="btn btn-outline-light rounded-pill d-flex align-items-center justify-content-center px-4 py-2.5 fw-medium fs-7">
-                                    {{ $slider->button_two ?? 'Contact Us'}} <i class="fa-solid fa-arrow-right ms-2"></i>
+    <!-- Hero Section Start -->
+    <div class="hero dark-section parallaxie" style="background-image: url('{{$slider->image}}');">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <!-- Hero Content Start -->
+                    <div class="hero-content">
+                        <!-- Section Title Start -->
+                        <div class="section-title">
+                            <h3 class="wow fadeInUp"> {{$slider->heading_top}}</h3>
+                            <h1 class="text-anime-style-3" data-cursor="-opaque"> {{ $slider->heading_one }}</h1>
+                            <p class="wow fadeInUp" data-wow-delay="0.2s">{!! $slider->description !!}</p>
+                        </div>
+                        <!-- Section Title End -->
+
+                        <!-- Hero Body Start -->
+                        <div class="hero-body wow fadeInUp" data-wow-delay="0.4s">
+                            <!-- Hero Button Start -->
+                            <div class="hero-btn">
+                                <a href="{{ $slider->button_one_url ? $slider->button_one_url : ''}}" class="btn-default">{{ $slider->button_one ?? 'Get Free Quote' }}</a>
+                            </div>
+                            <!-- Hero Button End -->
+
+                            <!-- Video Play Button Start -->
+                            <div class="video-play-button">
+                                <a href="{{ $slider->button_two_url ? $slider->button_two_url : 'https://www.youtube.com/watch?v=Y-x0efG1seA'}}" class="popup-video" data-cursor-text="Play">
+                                    <i class="fa-solid fa-play"></i>
+                                </a>
+                                <p>{{$slider->button_two ?? 'Watch Our Video'}}</p>
+                            </div>
+                            <!-- Video Play Button End -->
+                        </div>
+                        <!-- Hero Body End -->
+                    </div>
+                    <!-- Hero Content End -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hero Section End -->
+
+    <!-- Scrolling Ticker Section Start -->
+    @include('frontEnd.component.scrollingService',[ 'services' => $services ])
+    <!-- Scrolling Ticker Section End -->
+
+    <!-- About Us Section Start -->
+    <div class="about-us">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-xl-5">
+                    <!-- About Us Image Box Start -->
+                    <div class="about-us-images wow fadeInUp">
+                        <!-- About Us Image Box 1 Start -->
+                        <div class="about-us-image-box-1">
+                            <!-- About Us Image 1 Start -->
+                            <div class="about-us-image">
+                                <figure class="image-anime">
+                                    <img src="{{asset('/Frontend/')}}/images/about-us-image-1.jpg" alt="">
+                                </figure>
+                            </div>
+                            <!-- About Us Image 1 End -->
+                        </div>
+                        <!-- About Us Image Box 1 End -->
+
+                        <!-- About Us Image Box 2 Start -->
+                        <div class="about-us-image-box-2">
+                            <!-- About Us Image Title Start -->
+                            <div class="about-us-image-title">
+                                <h2>DeyalKothon</h2>
+                            </div>
+                            <!-- About Us Image Title End -->
+
+                            <!-- About Us Image 2 Start -->
+                            <div class="about-us-image">
+                                <figure class="image-anime">
+                                    <img src="{{asset('/Frontend/')}}/images/about-us-image-2.jpg" alt="">
+                                </figure>
+                            </div>
+                            <!-- About Us Image 2 End -->
+                        </div>
+                        <!-- About Us Image Box 2 Start -->
+                    </div>
+                    <!-- About Us Images End -->
+                </div>
+
+                <div class="col-xl-7">
+                    <!-- About Us Content Start -->
+                    <div class="about-us-content">
+                        <!-- Section Title Start -->
+                        <div class="section-title">
+                            <h3 class="wow fadeInUp">About Us</h3>
+                            <h2 class="text-anime-style-3" data-cursor="-opaque">Designing Spaces That Feel Like LUXURY Home</h2>
+                            <p class="wow fadeInUp" data-wow-delay="0.2s">We create elegant, high end interiors that reflect comfort, sophistication, and timeless beauty turning everyday living into a luxurious experience.</p>
+                        </div>
+                        <!-- Section Title End -->
+
+                        <!-- About Us Body Start -->
+                        <div class="about-us-body">
+                            <!-- About Us List Start -->
+                            <div class="about-us-list wow fadeInUp" data-wow-delay="0.4s">
+                                <ul>
+                                    <li>We ensuring every project reflects both beauty.</li>
+                                    <li>We create spaces that are stylish, and efficient.</li>
+                                </ul>
+                            </div>
+                            <!-- About Us List End -->
+
+                            <!-- About Us Item List Start -->
+                            <div class="about-us-item-list wow fadeInUp" data-wow-delay="0.6s">
+                                <!-- About Us Item Start -->
+                                <div class="about-us-item">
+                                    <div class="about-us-item-header">
+                                        <div class="about-us-item-title">
+                                            <h3>Our Mission</h3>
+                                        </div>
+                                        <div class="icon-box">
+                                            <img src="{{asset('/Frontend/')}}/images/icon-about-item-1.svg" alt="">
+                                        </div>
+                                    </div>
+                                    <div class="about-us-item-content">
+                                        <p>{{$aboutSetting->mission_text}}</p>
+                                    </div>
+                                </div>
+                                <!-- About Us Item End -->
+
+                                <!-- About Us Item Start -->
+                                <div class="about-us-item">
+                                    <div class="about-us-item-header">
+                                        <div class="about-us-item-title">
+                                            <h3>Our Vision</h3>
+                                        </div>
+                                        <div class="icon-box">
+                                            <img src="{{asset('/Frontend/')}}/images/icon-about-item-2.svg" alt="">
+                                        </div>
+                                    </div>
+                                    <div class="about-us-item-content">
+                                        <p>{{$aboutSetting->vision_text}}</p>
+                                    </div>
+                                </div>
+                                <!-- About Us Item End -->
+                            </div>
+                            <!-- About Us Item List End -->
+                        </div>
+                        <!-- About Us Body End -->
+
+                        <!-- About Us Footer Start -->
+                        <div class="about-us-footer wow fadeInUp" data-wow-delay="0.8s">
+                            <!-- About Us Button Start -->
+                            <div class="about-us-btn">
+                                <a href="about.html" class="btn-default">More About Us</a>
+                            </div>
+                            <!-- About Us Button End -->
+
+                            <!-- Section Footer Text Start -->
+                            <div class="section-footer-text section-satisfy-img">
+                                <!-- Satisfy Client Images Start -->
+                                <div class="satisfy-client-images">
+                                    <div class="satisfy-client-image">
+                                        <figure class="image-anime">
+                                            <img src="{{asset('/Frontend/')}}/images/author-1.jpg" alt="">
+                                        </figure>
+                                    </div>
+                                    <div class="satisfy-client-image add-more">
+                                        <img src="{{asset('/Frontend/')}}/images/icon-phone-white.svg" alt="">
+                                    </div>
+                                </div>
+                                <!-- Satisfy Client Images End -->
+                                <p>Let's make something great work together. <a href="contact.html">Get Free Quote</a></p>
+                            </div>
+                            <!-- Section Footer Text End -->
+                        </div>
+                        <!-- About Us Footer End -->
+                    </div>
+                    <!-- About Us Content End -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- About Us Section End -->
+
+    <!-- Our Services Section Start -->
+    <div class="our-services">
+        <div class="container">
+            <div class="row section-row align-items-center">
+                <div class="col-xl-6">
+                    <!-- Section Title Start -->
+                    <div class="section-title">
+                        <h3 class="wow fadeInUp">Our Services</h3>
+                        <h2 class="text-anime-style-3" data-cursor="-opaque">Expert Design Service That Shape Beautiful Spaces</h2>
+                    </div>
+                    <!-- Section Title End -->
+                </div>
+
+                <div class="col-xl-6">
+                    <!-- Section Content Button Start -->
+                    <div class="section-content-btn">
+                        <!-- Section Title Content Start -->
+                        <div class="section-title-content wow fadeInUp" data-wow-delay="0.2s">
+                            <p>We provide end-to-end architectural and interior design solutions focused on enhancing aesthetics, improving functionality, and bringing your ideas to life.</p>
+                        </div>
+                        <!-- Section Title Content End -->
+
+                        <!-- Section Button Start -->
+                        <div class="section-btn wow fadeInUp" data-wow-delay="0.4s">
+                            <a href="services.html" class="btn-default">View All Services</a>
+                        </div>
+                        <!-- Section Button End -->
+                    </div>
+                    <!-- Section Content Button End -->
+                </div>
+            </div>
+
+            <div class="row service-item-list">
+                <div class="col-xl-3 col-md-6">
+                    <!-- Service Item Start -->
+                    <div class="service-item active wow fadeInUp">
+                        <!-- Service Image Start -->
+                        <div class="service-item-image">
+                            <img src="{{asset('/Frontend/')}}/images/service-1.jpg" alt="">
+                        </div>
+                        <!-- Service Image End -->
+
+                        <!-- Service Body Start -->
+                        <div class="service-item-body">
+                            <!-- Icon Box Start -->
+                            <div class="icon-box">
+                                <img src="{{asset('/Frontend/')}}/images/icon-service-item-1.svg" alt="">
+                            </div>
+                            <!-- Icon Box End -->
+
+                            <!-- Service Body Content Start -->
+                            <div class="service-item-body-content">
+                                <!-- Service Content Start -->
+                                <div class="service-item-content">
+                                    <h2><a href="service-single.html">Residential Architecture</a></h2>
+                                    <p>Designing modern, functional & personalized high-quality homes</p>
+                                </div>
+                                <!-- Service Content End -->
+
+                                <!-- Service Readmore Button Start -->
+                                <div class="service-item-btn">
+                                    <a href="service-single.html"><img src="{{asset('/Frontend/')}}/images/arrow-primary.svg" alt=""></a>
+                                </div>
+                                <!-- Service Readmore Button End -->
+                            </div>
+                            <!-- Service Body Content End -->
+                        </div>
+                        <!-- Service Body End -->
+                    </div>
+                    <!-- Service Item End -->
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <!-- Service Item Start -->
+                    <div class="service-item wow fadeInUp" data-wow-delay="0.2s">
+                        <!-- Service Image Start -->
+                        <div class="service-item-image">
+                            <img src="{{asset('/Frontend/')}}/images/service-1.jpg" alt="">
+                        </div>
+                        <!-- Service Image End -->
+
+                        <!-- Service Body Start -->
+                        <div class="service-item-body">
+                            <!-- Icon Box Start -->
+                            <div class="icon-box">
+                                <img src="{{asset('/Frontend/')}}/images/icon-service-item-2.svg" alt="">
+                            </div>
+                            <!-- Icon Box End -->
+
+                            <!-- Service Body Content Start -->
+                            <div class="service-item-body-content">
+                                <!-- Service Content Start -->
+                                <div class="service-item-content">
+                                    <h2><a href="service-single.html">Commercial Architecture</a></h2>
+                                    <p>Creating innovative office space & unique commercial buildings</p>
+                                </div>
+                                <!-- Service Content End -->
+
+                                <!-- Service Readmore Button Start -->
+                                <div class="service-item-btn">
+                                    <a href="service-single.html"><img src="{{asset('/Frontend/')}}/images/arrow-primary.svg" alt=""></a>
+                                </div>
+                                <!-- Service Readmore Button End -->
+                            </div>
+                            <!-- Service Body Content End -->
+                        </div>
+                        <!-- Service Body End -->
+                    </div>
+                    <!-- Service Item End -->
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <!-- Service Item Start -->
+                    <div class="service-item wow fadeInUp" data-wow-delay="0.4s">
+                        <!-- Service Image Start -->
+                        <div class="service-item-image">
+                            <img src="{{asset('/Frontend/')}}/images/service-1.jpg" alt="">
+                        </div>
+                        <!-- Service Image End -->
+
+                        <!-- Service Body Start -->
+                        <div class="service-item-body">
+                            <!-- Icon Box Start -->
+                            <div class="icon-box">
+                                <img src="{{asset('/Frontend/')}}/images/icon-service-item-3.svg" alt="">
+                            </div>
+                            <!-- Icon Box End -->
+
+                            <!-- Service Body Content Start -->
+                            <div class="service-item-body-content">
+                                <!-- Service Content Start -->
+                                <div class="service-item-content">
+                                    <h2><a href="service-single.html">Interior Design & Styling</a></h2>
+                                    <p>Curating elegant interiors with color, light, furniture & material</p>
+                                </div>
+                                <!-- Service Content End -->
+
+                                <!-- Service Readmore Button Start -->
+                                <div class="service-item-btn">
+                                    <a href="service-single.html"><img src="{{asset('/Frontend/')}}/images/arrow-primary.svg" alt=""></a>
+                                </div>
+                                <!-- Service Readmore Button End -->
+                            </div>
+                            <!-- Service Body Content End -->
+                        </div>
+                        <!-- Service Body End -->
+                    </div>
+                    <!-- Service Item End -->
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <!-- Service Item Start -->
+                    <div class="service-item wow fadeInUp" data-wow-delay="0.6s">
+                        <!-- Service Image Start -->
+                        <div class="service-item-image">
+                            <img src="{{asset('/Frontend/')}}/images/service-1.jpg" alt="">
+                        </div>
+                        <!-- Service Image End -->
+
+                        <!-- Service Body Start -->
+                        <div class="service-item-body">
+                            <!-- Icon Box Start -->
+                            <div class="icon-box">
+                                <img src="{{asset('/Frontend/')}}/images/icon-service-item-4.svg" alt="">
+                            </div>
+                            <!-- Icon Box End -->
+
+                            <!-- Service Body Content Start -->
+                            <div class="service-item-body-content">
+                                <!-- Service Content Start -->
+                                <div class="service-item-content">
+                                    <h2><a href="service-single.html">Project Management</a></h2>
+                                    <p>Handle the complete execution process with quality, & budget</p>
+                                </div>
+                                <!-- Service Content End -->
+
+                                <!-- Service Readmore Button Start -->
+                                <div class="service-item-btn">
+                                    <a href="service-single.html"><img src="{{asset('/Frontend/')}}/images/arrow-primary.svg" alt=""></a>
+                                </div>
+                                <!-- Service Readmore Button End -->
+                            </div>
+                            <!-- Service Body Content End -->
+                        </div>
+                        <!-- Service Body End -->
+                    </div>
+                    <!-- Service Item End -->
+                </div>
+
+                <div class="col-lg-12">
+                    <!-- Section Footer Text Start -->
+                    <div class="section-footer-text wow fadeInUp" data-wow-delay="0.4s">
+                        <p><span>Free</span>Discover Our Tailored Architecture & Interior Services - <a href="contact.html">Where Style Meets Structure</a></p>
+                    </div>
+                    <!-- Section Footer Text End -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Our Services Section End -->
+
+    <!-- Why Choose Us Section Start -->
+    <div class="why-choose-us">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-xl-6">
+                    <!-- Why Choose Content Start -->
+                    <div class="why-choose-content">
+                        <!-- Section Title Start -->
+                        <div class="section-title">
+                            <h3 class="wow fadeInUp">Why Choose Us</h3>
+                            <h2 class="text-anime-style-3" data-cursor="-opaque">Your Trusted Partner From Start to Finish</h2>
+                            <p class="wow fadeInUp" data-wow-delay="0.2s">We guide you through the design journey with transparency, professionalism, and personalized service, ensuring a smooth, enjoyable, and stress-free process.</p>
+                        </div>
+                        <!-- Section Title End -->
+
+                        <!-- Why Choose Items List Start -->
+                        <div class="why-choose-items-list wow fadeInUp" data-wow-delay="0.4s">
+                            <!-- Why Choose Item Start -->
+                            <div class="why-choose-item">
+                                <div class="icon-box">
+                                    <img src="{{asset('/Frontend/')}}/images/icon-why-choose-us-item.svg" alt="">
+                                </div>
+                                <div class="why-choose-item-content">
+                                    <h3>Expertise You Can Trust</h3>
+                                    <p>With years of experience and a team of skilled professionals, we deliver innovative, functional, and beautifully crafted spaces that exceed expectations.</p>
+                                </div>
+                            </div>
+                            <!-- Why Choose Item End -->
+                        </div>
+                        <!-- Why Choose Items List End -->
+
+                        <!-- Why Choose Progress List Start -->
+                        <div class="why-choose-progress-list">
+                            <!-- Skills Progress Bar Start -->
+                            <div class="skills-progress-bar">
+                                <!-- Skill Item Start -->
+                                <div class="skillbar" data-percent="85%">
+                                    <div class="skill-data">
+                                        <div class="skill-title">Residential Design</div>
+                                        <div class="skill-no">85%</div>
+                                    </div>
+                                    <div class="skill-progress">
+                                        <div class="count-bar"></div>
+                                    </div>
+                                </div>
+                                <!-- Skill Item End -->
+                            </div>
+                            <!-- Skills Progress Bar End -->
+
+                            <!-- Skills Progress Bar Start -->
+                            <div class="skills-progress-bar">
+                                <!-- Skill Item Start -->
+                                <div class="skillbar" data-percent="95%">
+                                    <div class="skill-data">
+                                        <div class="skill-title">Space Planning & Layout</div>
+                                        <div class="skill-no">95%</div>
+                                    </div>
+                                    <div class="skill-progress">
+                                        <div class="count-bar"></div>
+                                    </div>
+                                </div>
+                                <!-- Skill Item End -->
+                            </div>
+                            <!-- Skills Progress Bar End -->
+                        </div>
+                        <!-- Why Choose Progress List End -->
+
+                        <!-- Why Choose Button Start -->
+                        <div class="why-choose-btn wow fadeInUp" data-wow-delay="0.6s">
+                            <a href="contact.html" class="btn-default">Get in Touch</a>
+                        </div>
+                        <!-- Why Choose Button End -->
+                    </div>
+                    <!-- Why Choose Content End -->
+                </div>
+
+                <div class="col-xl-6">
+                    <!-- Why Choose Image Box Start -->
+                    <div class="why-choose-images wow fadeInUp" data-wow-delay="0.2s">
+                        <!-- Why Choose Image Box 1 Start -->
+                        <div class="why-choose-image-box-1">
+                            <!-- Contact Us Circle Start -->
+                            <div class="contact-us-circle">
+                                <a href="contact.html">
+                                    <img src="{{asset('/Frontend/')}}/images/contact-us-circle.svg" alt="">
                                 </a>
                             </div>
+                            <!-- Contact Us Circle End -->
+
+                            <!-- Why Choose Image 1 Start -->
+                            <div class="why-choose-image">
+                                <figure class="image-anime">
+                                    <img src="{{asset('/Frontend/')}}/images/why-choose-image-1.jpg" alt="">
+                                </figure>
+                            </div>
+                            <!-- Why Choose Image 1 End -->
                         </div>
+                        <!-- Why Choose Image Box 1 End -->
+
+                        <!-- Why Choose Image Box 2 Start -->
+                        <div class="why-choose-image-box-2">
+                            <!-- Why Choose Image 2 Start -->
+                            <div class="why-choose-image">
+                                <figure class="image-anime">
+                                    <img src="{{asset('/Frontend/')}}/images/why-choose-image-2.jpg" alt="">
+                                </figure>
+                            </div>
+                            <!-- Why Choose Image 2 End -->
+
+                            <!-- Why Choose Counter Box Start -->
+                            <div class="why-choose-counter-box">
+                                <h2><span class="counter">5000</span>+</h2>
+                                <h3>Hours of Design Work</h3>
+                            </div>
+                            <!-- Why Choose Counter Box End -->
+                        </div>
+                        <!-- Why Choose Image Box 2 End -->
                     </div>
+                    <!-- Why Choose Image Box End -->
                 </div>
-            </div>
-            @endforeach
-        </div>
-    </section>
 
-    <!-- ================= QUICK TRIMS MATRIX ================= -->
-    <section class="trust-metrics-wrapper position-relative z-index-10 mx-3 mx-md-auto max-w-1200 py-4">
-        <div class="container px-2">
-            <div class="card border-0 shadow-lg bg-white bg-opacity-95 backdrop-blur rounded-4 overflow-hidden">
-                <div class="card-body py-4 px-3 px-md-4">
-                    <div class="row g-4 align-items-center justify-content-center divide-lg-col">
-
-                        <div class="col-6 col-lg-3">
-                            <div class="metric-group d-flex flex-column flex-sm-row align-items-center text-center text-sm-start gap-3 px-md-3">
-                                <div class="metric-icon flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 bg-sky-soft text-sky-custom">
-                                    <i class="fa-solid fa-user-tie fs-5"></i>
-                                </div>
-                                <div>
-                                    <h5 class="fs-7 fw-bold text-dark mb-0 tracking-tight metric-title">{{$web_setting->metric_1_title}}</h5>
-                                    <p class="fs-8 text-muted mb-0 d-none d-sm-block fw-medium">{{$web_setting->metric_1_desc}}</p>
-                                </div>
+                <div class="col-lg-12">
+                    <!-- Section Footer Text Start -->
+                    <div class="section-footer-text section-satisfy-img wow fadeInUp" data-wow-delay="0.8s">
+                        <!-- Satisfy Client Images Start -->
+                        <div class="satisfy-client-images">
+                            <div class="satisfy-client-image">
+                                <figure class="image-anime">
+                                    <img src="{{asset('/Frontend/')}}/images/author-1.jpg" alt="">
+                                </figure>
+                            </div>
+                            <div class="satisfy-client-image add-more">
+                                <img src="{{asset('/Frontend/')}}/images/icon-phone-white.svg" alt="">
                             </div>
                         </div>
-
-                        <div class="col-6 col-lg-3">
-                            <div class="metric-group d-flex flex-column flex-sm-row align-items-center text-center text-sm-start gap-3 px-md-3">
-                                <div class="metric-icon flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 bg-amber-soft text-amber-custom">
-                                    <i class="fa-solid fa-handshake-angle fs-5"></i>
-                                </div>
-                                <div>
-                                    <h5 class="fs-7 fw-bold text-dark mb-0 tracking-tight metric-title">{{$web_setting->metric_2_title}}</h5>
-                                    <p class="fs-8 text-muted mb-0 d-none d-sm-block fw-medium">{{$web_setting->metric_2_desc}}</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-6 col-lg-3">
-                            <div class="metric-group d-flex flex-column flex-sm-row align-items-center text-center text-sm-start gap-3 px-md-3">
-                                <div class="metric-icon flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 bg-emerald-soft text-emerald-custom">
-                                    <i class="fa-solid fa-money-check-dollar fs-5"></i>
-                                </div>
-                                <div>
-                                    <h5 class="fs-7 fw-bold text-dark mb-0 tracking-tight metric-title">{{$web_setting->metric_3_title}}</h5>
-                                    <p class="fs-8 text-muted mb-0 d-none d-sm-block fw-medium">{{$web_setting->metric_3_desc}}</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-6 col-lg-3">
-                            <div class="metric-group d-flex flex-column flex-sm-row align-items-center text-center text-sm-start gap-3 px-md-3">
-                                <div class="metric-icon flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 bg-indigo-soft text-indigo-custom">
-                                    <i class="fa-solid fa-award fs-5"></i>
-                                </div>
-                                <div>
-                                    <h5 class="fs-7 fw-bold text-dark mb-0 tracking-tight metric-title">{{$web_setting->metric_4_title}}</h5>
-                                    <p class="fs-8 text-muted mb-0 d-none d-sm-block fw-medium">{{$web_setting->metric_4_desc}}</p>
-                                </div>
-                            </div>
-                        </div>
-
+                        <!-- Satisfy Client Images End -->
+                        <p>Let's make something great work together. <a href="contact.html">Get Free Quote</a></p>
                     </div>
+                    <!-- Section Footer Text End -->
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+    <!-- Why Choose Us Section End -->
 
-    <!-- ================= CORE ADVANCED SERVICES ================= -->
-    <section id="core-services" class="py-5 bg-soft">
-        <div class="container py-4">
-            <div class="text-center mb-5 reveal">
-                <span class="eyebrow text-uppercase tracking-widest text-brand fw-bold fs-7">Our Focus Verticals</span>
-                <h1 class="section-title fw-extrabold mt-2 text-dark">Our Premium Core Services</h1>
-                <p class="text-muted-2 mx-auto mt-2" style="max-width:600px">Meticulously tailored execution setups managed by top-tier technical crews.</p>
-            </div>
+    <!-- Intro Video Section Start -->
+    <div class="intro-video-box">
+        <div class="container-fluid">
+            <div class="row no-gutters">
+                <div class="col-lg-12">
+                    <!-- Intro Video Start -->
+                    <div class="intro-video wow fadeInUp" data-wow-delay="0.2s">
+                        <!-- Intro Image Start -->
+                        <div class="intro-video-image">
+                            <figure>
+                                <img src="{{asset('/Frontend/')}}/images/intro-video-image.jpg" alt="">
+                            </figure>
+                        </div>
+                        <!-- Intro Image End -->
 
-            <div class="row g-4 justify-content-center">
-
-                <!-- SERVICE CARD 1: OFFICE CLEANING -->
-                @foreach($services as $service)
-                    <div class="col-md-6 col-lg-4 reveal mb-4">
-                        @include('frontEnd.component.serviceCard',[ 'service' => $service ])
+                        <!-- Video Play Button Start -->
+                        <div class="video-play-button">
+                            <a href="https://www.youtube.com/watch?v=Y-x0efG1seA" class="popup-video" data-cursor-text="Play">Play</a>
+                        </div>
+                        <!-- Video Play Button End -->
                     </div>
-                @endforeach
+                    <!-- Intro Video End -->
+                </div>
             </div>
         </div>
-    </section>
+    </div>
+    <!-- Intro Video Section End -->
 
+    <!-- How It Works Section Start-->
+    <div class="how-it-works">
+        <div class="container">
+            <div class="row section-row align-items-center">
+                <div class="col-xl-6">
+                    <!-- Section Title Start -->
+                    <div class="section-title">
+                        <h3 class="wow fadeInUp">How It Works</h3>
+                        <h2 class="text-anime-style-3" data-cursor="-opaque">Transforming Your Ideas Into Stunning Spaces</h2>
+                    </div>
+                    <!-- Section Title End -->
+                </div>
 
-    <!-- ================= ADVANCED CORPORATE ADVANTAGE SECTION ================= -->
-    <section class="py-5 position-relative overflow-hidden" style="background-color: #ffffff;">
-        <!-- Minimalist background accents -->
-        <div class="position-absolute top-50 start-100 translate-middle opacity-10 pointer-events-none" style="width: 400px; height: 400px; background: radial-gradient(circle, #0f4c81 0%, transparent 70%);"></div>
-
-        <div class="container py-5 position-relative z-index-2">
-            <div class="row align-items-center g-5">
-
-                <!-- LEFT CONTENT COLUMN -->
-                <div class="col-lg-6 reveal text-start">
-                <span class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill bg-brand-soft text-brand-custom fw-bold fs-8 text-uppercase tracking-wider shadow-xs mb-3">
-                    <span class="d-inline-block rounded-circle bg-brand-custom" style="width: 5px; height: 5px;"></span>
-                    The Premium Advantage
-                </span>
-                    <h2 class="display-6 fw-black text-slate-900 tracking-tight mb-4" style="font-weight: 800;">
-                        {{$web_setting->advantage_title}}
-                    </h2>
-                    <p class="text-slate-500 fs-6 mb-5 leading-relaxed">
-                        {{$web_setting->advantage_description}}
-                    </p>
-
-                    <!-- Premium Features Sub-Grid -->
-                    <div class="row g-4 pt-2">
-                        <!-- Feature 1 -->
-                        <div class="col-sm-6">
-                            <div class="adv-feature-item p-3.5 rounded-4 transition-all">
-                                <div class="adv-feature-icon-box bg-blue-soft text-blue-custom rounded-3 mb-3 d-flex align-items-center justify-content-center">
-                                    <i class="fa-solid fa-circle-nodes fs-5"></i>
-                                </div>
-                                <h5 class="fw-bold text-slate-900 fs-6.5 mb-2">{{$web_setting->feature_1_title}}</h5>
-                                <p class="text-slate-500 fs-7 mb-0 leading-relaxed">{{$web_setting->feature_1_desc}}</p>
-                            </div>
+                <div class="col-xl-6">
+                    <!-- Section Content Button Start -->
+                    <div class="section-content-btn">
+                        <!-- Section Title Content Start -->
+                        <div class="section-title-content wow fadeInUp" data-wow-delay="0.2s">
+                            <p>From initial consultation to final execution, our structured design process ensures every project is handled with creativity, precision, and attention to detail.</p>
                         </div>
+                        <!-- Section Title Content End -->
 
-                        <!-- Feature 2 -->
-                        <div class="col-sm-6">
-                            <div class="adv-feature-item p-3.5 rounded-4 transition-all">
-                                <div class="adv-feature-icon-box bg-emerald-soft text-emerald-custom rounded-3 mb-3 d-flex align-items-center justify-content-center">
-                                    <i class="fa-solid fa-user-shield fs-5"></i>
-                                </div>
-                                <h5 class="fw-bold text-slate-900 fs-6.5 mb-2">{{$web_setting->feature_2_title}}</h5>
-                                <p class="text-slate-500 fs-7 mb-0 leading-relaxed">{{$web_setting->feature_2_desc}}</p>
+                        <!-- Section Button Start -->
+                        <div class="section-btn wow fadeInUp" data-wow-delay="0.4s">
+                            <a href="contact.html" class="btn-default">Contact Us</a>
+                        </div>
+                        <!-- Section Button End -->
+                    </div>
+                    <!-- Section Content Button End -->
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-xl-3 col-md-6">
+                    <!-- How Works Item Start -->
+                    <div class="how-works-item wow fadeInUp">
+                        <div class="icon-box">
+                            <img src="{{asset('/Frontend/')}}/images/icon-how-works-item-1.svg" alt="">
+                        </div>
+                        <div class="how-works-item-body">
+                            <div class="how-works-item-content">
+                                <h3>Consultation</h3>
+                                <p>We begin by understanding your life style, preferences, & goals.</p>
+                                <ul>
+                                    <li>Capturing Your Unique Vision</li>
+                                    <li>Assessing Space</li>
+                                </ul>
+                            </div>
+                            <div class="how-works-item-no">
+                                <h2>01</h2>
                             </div>
                         </div>
                     </div>
+                    <!-- How Works Item End -->
                 </div>
 
-                <!-- RIGHT IMAGE ARCHITECTURE COLUMN -->
-                <div class="col-lg-6 reveal position-relative">
-                    <div class="image-prestige-frame position-relative mx-auto max-w-500">
-                        <!-- Abstract geometric backdrop box (Tailwind design style) -->
-                        <div class="position-absolute start-0 top-0 bg-slate-50 border border-slate-100 rounded-5 w-100 h-100 transform translate-x-4 translate-y-4 shadow-sm" style="z-index: -1;"></div>
-
-                        {{--<!-- Floating Stat Badge Overlay -->
-                        <div class="position-absolute top-0 start-0 translate-middle-x mt-5 ms-4 bg-white bg-opacity-95 backdrop-blur shadow-prestige rounded-4 p-3 d-none d-sm-flex align-items-center gap-3 border border-slate-100 transition-up" style="z-index: 5;">
-                            <div class="rounded-circle bg-emerald-soft text-emerald-custom d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;">
-                                <i class="fa-solid fa-circle-check fs-5"></i>
+                <div class="col-xl-3 col-md-6">
+                    <!-- How Works Item Start -->
+                    <div class="how-works-item wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="icon-box">
+                            <img src="{{asset('/Frontend/')}}/images/icon-how-works-item-2.svg" alt="">
+                        </div>
+                        <div class="how-works-item-body">
+                            <div class="how-works-item-content">
+                                <h3>Concept Development</h3>
+                                <p>Our team creates mood boards, layout sketches, etc.</p>
+                                <ul>
+                                    <li>Visualizing the Final Space in 3D</li>
+                                    <li>Integrating Functionality</li>
+                                </ul>
                             </div>
-                            <div>
-                                <h6 class="fw-black text-slate-900 mb-0 fs-7">100% Vetted</h6>
-                                <p class="text-slate-400 fs-8.5 mb-0 fw-semibold">SLA Compliance Locked</p>
+                            <div class="how-works-item-no">
+                                <h2>02</h2>
                             </div>
-                        </div>--}}
-
-                        <!-- Main Cover Image with Wrapper -->
-                        <div class="overflow-hidden rounded-5 shadow-prestige image-hover-scale" style="border: 1px solid rgba(255,255,255,0.8);">
-
-                            <img src="{{ asset($web_setting->advantage_image) }}" class="img-fluid w-100 transition-transform-slow" style="max-height: 460px; min-height: 400px; object-fit: cover;" alt="AquaNova Execution Blueprint"/>
-
-                            <!-- Soft premium color overlay -->
-{{--                            <div class="position-absolute top-0 start-0 w-100 h-100 image-gradient-tint opacity-20 pointer-events-none"></div>--}}
                         </div>
                     </div>
+                    <!-- How Works Item End -->
                 </div>
 
+                <div class="col-xl-3 col-md-6">
+                    <!-- How Works Item Start -->
+                    <div class="how-works-item wow fadeInUp" data-wow-delay="0.4s">
+                        <div class="icon-box">
+                            <img src="{{asset('/Frontend/')}}/images/icon-how-works-item-3.svg" alt="">
+                        </div>
+                        <div class="how-works-item-body">
+                            <div class="how-works-item-content">
+                                <h3>Design Execution</h3>
+                                <p>From material selection to furniture, lighting, and décor.</p>
+                                <ul>
+                                    <li>Ensuring Functional Excellence</li>
+                                    <li>Managing Timelines</li>
+                                </ul>
+                            </div>
+                            <div class="how-works-item-no">
+                                <h2>03</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- How Works Item End -->
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <!-- How Works Item Start -->
+                    <div class="how-works-item wow fadeInUp" data-wow-delay="0.6s">
+                        <div class="icon-box">
+                            <img src="{{asset('/Frontend/')}}/images/icon-how-works-item-4.svg" alt="">
+                        </div>
+                        <div class="how-works-item-body">
+                            <div class="how-works-item-content">
+                                <h3>Final Reveal</h3>
+                                <p>We conduct a final walkthrough to ensure everything meets.</p>
+                                <ul>
+                                    <li>Client Walkthrough & Feedback</li>
+                                    <li>Presenting the Space</li>
+                                </ul>
+                            </div>
+                            <div class="how-works-item-no">
+                                <h2>04</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- How Works Item End -->
+                </div>
+
+                <div class="col-lg-12">
+                    <!-- Section Footer Text Start -->
+                    <div class="section-footer-text section-satisfy-img wow fadeInUp" data-wow-delay="0.4s">
+                        <!-- Satisfy Client Images Start -->
+                        <div class="satisfy-client-images">
+                            <div class="satisfy-client-image">
+                                <figure class="image-anime">
+                                    <img src="{{asset('/Frontend/')}}/images/author-1.jpg" alt="">
+                                </figure>
+                            </div>
+                            <div class="satisfy-client-image add-more">
+                                <img src="{{asset('/Frontend/')}}/images/icon-phone-white.svg" alt="">
+                            </div>
+                        </div>
+                        <!-- Satisfy Client Images End -->
+                        <p>Let's make something great work together. <a href="contact.html">Get Free Quote</a></p>
+                    </div>
+                    <!-- Section Footer Text End -->
+                </div>
             </div>
         </div>
-    </section>
+    </div>
+    <!-- How It Works Section End-->
 
-    <!-- ================= TESTIMONIAL AUDITS ================= -->
-    <section class="py-5 bg-soft border-top border-bottom overflow-hidden">
-        <div class="container py-3">
-            <div class="text-center mb-5 reveal">
-                <span class="eyebrow text-brand fw-bold fs-7">Client Audits</span>
-                <h2 class="section-title fw-bold mt-1 text-dark">Enterprise Case Studies</h2>
+    <!-- Our Projects Section Start -->
+    <div class="our-projects dark-section">
+        <div class="container">
+            <div class="row section-row align-items-center">
+                <div class="col-xl-6">
+                    <!-- Section Title Start -->
+                    <div class="section-title">
+                        <h3 class="wow fadeInUp">Our Projects</h3>
+                        <h2 class="text-anime-style-3" data-cursor="-opaque">Expert Design Service That Shape Beautiful Spaces</h2>
+                    </div>
+                    <!-- Section Title End -->
+                </div>
+
+                <div class="col-xl-6">
+                    <!-- Section Content Button Start -->
+                    <div class="section-content-btn">
+                        <!-- Section Title Content Start -->
+                        <div class="section-title-content wow fadeInUp" data-wow-delay="0.2s">
+                            <p>We provide end-to-end architectural and interior design solutions focused on enhancing aesthetics, improving functionality, and bringing your ideas to life.</p>
+                        </div>
+                        <!-- Section Title Content End -->
+
+                        <!-- Section Button Start -->
+                        <div class="section-btn wow fadeInUp" data-wow-delay="0.4s">
+                            <a href="projects.html" class="btn-default">View All Projects</a>
+                        </div>
+                        <!-- Section Button End -->
+                    </div>
+                    <!-- Section Content Button End -->
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12">
+                    <!-- Project Slider Start -->
+                    <div class="project-slider wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="swiper">
+                            <div class="swiper-wrapper">
+                                <!-- Swiper Slider Start -->
+                                <div class="swiper-slide">
+                                    <!-- Project Item Start -->
+                                    <div class="project-item">
+                                        <div class="project-item-image">
+                                            <a href="project-single.html" data-cursor-text="view">
+                                                <figure class="image-anime">
+                                                    <img src="{{asset('/Frontend/')}}/images/our-project-image-1.jpg" alt="">
+                                                </figure>
+                                            </a>
+                                        </div>
+                                        <div class="project-item-content">
+                                            <h2><a href="project-single.html">Luxe Penthouse Makeover</a></h2>
+                                            <ul>
+                                                <li>Luxury Interiors</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- Project Item End -->
+                                </div>
+                                <!-- Swiper Slider End -->
+
+                                <!-- Swiper Slider Start -->
+                                <div class="swiper-slide">
+                                    <!-- Project Item Start -->
+                                    <div class="project-item">
+                                        <div class="project-item-image">
+                                            <a href="project-single.html" data-cursor-text="view">
+                                                <figure class="image-anime">
+                                                    <img src="{{asset('/Frontend/')}}/images/our-project-image-2.jpg" alt="">
+                                                </figure>
+                                            </a>
+                                        </div>
+                                        <div class="project-item-content">
+                                            <h2><a href="project-single.html">Modern Luxury Villa</a></h2>
+                                            <ul>
+                                                <li>Residential Interior</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- Project Item End -->
+                                </div>
+                                <!-- Swiper Slider End -->
+
+                                <!-- Swiper Slider Start -->
+                                <div class="swiper-slide">
+                                    <!-- Project Item Start -->
+                                    <div class="project-item">
+                                        <div class="project-item-image">
+                                            <a href="project-single.html" data-cursor-text="view">
+                                                <figure class="image-anime">
+                                                    <img src="{{asset('/Frontend/')}}/images/our-project-image-3.jpg" alt="">
+                                                </figure>
+                                            </a>
+                                        </div>
+                                        <div class="project-item-content">
+                                            <h2><a href="project-single.html">Boutique Hotel Interiors</a></h2>
+                                            <ul>
+                                                <li>Hospitality Design</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- Project Item End -->
+                                </div>
+                                <!-- Swiper Slider End -->
+
+                                <!-- Swiper Slider Start -->
+                                <div class="swiper-slide">
+                                    <!-- Project Item Start -->
+                                    <div class="project-item">
+                                        <div class="project-item-image">
+                                            <a href="project-single.html" data-cursor-text="view">
+                                                <figure class="image-anime">
+                                                    <img src="{{asset('/Frontend/')}}/images/our-project-image-4.jpg" alt="">
+                                                </figure>
+                                            </a>
+                                        </div>
+                                        <div class="project-item-content">
+                                            <h2><a href="project-single.html">Corporate Office Space</a></h2>
+                                            <ul>
+                                                <li>Commercial Interior</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- Project Item End -->
+                                </div>
+                                <!-- Swiper Slider End -->
+
+                                <!-- Swiper Slider Start -->
+                                <div class="swiper-slide">
+                                    <!-- Project Item Start -->
+                                    <div class="project-item">
+                                        <div class="project-item-image">
+                                            <a href="project-single.html" data-cursor-text="view">
+                                                <figure class="image-anime">
+                                                    <img src="{{asset('/Frontend/')}}/images/our-project-image-5.jpg" alt="">
+                                                </figure>
+                                            </a>
+                                        </div>
+                                        <div class="project-item-content">
+                                            <h2><a href="project-single.html">Contemporary Family Home</a></h2>
+                                            <ul>
+                                                <li>Luxury Interiors</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- Project Item End -->
+                                </div>
+                                <!-- Swiper Slider End -->
+
+                                <!-- Swiper Slider Start -->
+                                <div class="swiper-slide">
+                                    <!-- Project Item Start -->
+                                    <div class="project-item">
+                                        <div class="project-item-image">
+                                            <a href="project-single.html" data-cursor-text="view">
+                                                <figure class="image-anime">
+                                                    <img src="{{asset('/Frontend/')}}/images/our-project-image-6.jpg" alt="">
+                                                </figure>
+                                            </a>
+                                        </div>
+                                        <div class="project-item-content">
+                                            <h2><a href="project-single.html">Scenic Rooftop Garden</a></h2>
+                                            <ul>
+                                                <li>Residential Interior</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!-- Project Item End -->
+                                </div>
+                                <!-- Swiper Slider End -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Project Slider End -->
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <!-- Project Company Slider Box Start -->
+                    <div class="project-company-slider-box wow fadeInUp" data-wow-delay="0.2s">
+                        <!-- Project Company Slider Content Start -->
+                        <div class="project-company-slider-content">
+                            <h3>Trusted By More Than <span class="counter">100</span>+ Companies</h3>
+                        </div>
+                        <!-- Hero Company Slider Content End -->
+
+                        <!-- Project Company Slider Start -->
+                        <div class="project-company-slider">
+                            <div class="swiper">
+                                <div class="swiper-wrapper">
+                                    <!-- Company Logo Start -->
+                                    <div class="swiper-slide">
+                                        <div class="company-logo">
+                                            <img src="{{asset('/Frontend/')}}/images/company-slider-logo-1.svg" alt="">
+                                        </div>
+                                    </div>
+                                    <!-- Company Logo End -->
+
+                                    <!-- Company Logo Start -->
+                                    <div class="swiper-slide">
+                                        <div class="company-logo">
+                                            <img src="{{asset('/Frontend/')}}/images/company-slider-logo-2.svg" alt="">
+                                        </div>
+                                    </div>
+                                    <!-- Company Logo End -->
+
+                                    <!-- Company Logo Start -->
+                                    <div class="swiper-slide">
+                                        <div class="company-logo">
+                                            <img src="{{asset('/Frontend/')}}/images/company-slider-logo-3.svg" alt="">
+                                        </div>
+                                    </div>
+                                    <!-- Company Logo End -->
+
+                                    <!-- Company Logo Start -->
+                                    <div class="swiper-slide">
+                                        <div class="company-logo">
+                                            <img src="{{asset('/Frontend/')}}/images/company-slider-logo-4.svg" alt="">
+                                        </div>
+                                    </div>
+                                    <!-- Company Logo End -->
+
+                                    <!-- Company Logo Start -->
+                                    <div class="swiper-slide">
+                                        <div class="company-logo">
+                                            <img src="{{asset('/Frontend/')}}/images/company-slider-logo-5.svg" alt="">
+                                        </div>
+                                    </div>
+                                    <!-- Company Logo End -->
+
+                                    <!-- Company Logo Start -->
+                                    <div class="swiper-slide">
+                                        <div class="company-logo">
+                                            <img src="{{asset('/Frontend/')}}/images/company-slider-logo-3.svg" alt="">
+                                        </div>
+                                    </div>
+                                    <!-- Company Logo End -->
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Project Company Slider End -->
+                    </div>
+                    <!-- Project Company Slider Box End -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Our Projects Section End -->
+
+    <!-- Our Awards Section Start -->
+    <div class="our-awards">
+        <div class="container">
+            <div class="row section-row align-items-center">
+                <div class="col-xl-6">
+                    <!-- Section Title Start -->
+                    <div class="section-title">
+                        <h3 class="wow fadeInUp">Our Awards & Certifications</h3>
+                        <h2 class="text-anime-style-3" data-cursor="-opaque">Industry Recognition That Speaks for Our Work</h2>
+                    </div>
+                    <!-- Section Title End -->
+                </div>
+
+                <div class="col-xl-6">
+                    <!-- Section Title Content Start -->
+                    <div class="section-title-content wow fadeInUp" data-wow-delay="0.2s">
+                        <p>Explore tailored packages that give you the freedom to choose what works best for your home, lifestyle, and investment without compromising on quality. Explore tailored packages that give you the freedom to choose what works best for your home.</p>
+                    </div>
+                    <!-- Section Title Content End -->
+                </div>
             </div>
 
-            <div class="infinite-ticker-container">
-                <div class="infinite-ticker-track" id="tickerTrack">
-                    @foreach($testimonials as $testimonial)
-                        <div class="ticker-item">
-                            <div class="card p-4 rounded-4 border-0 shadow-sm text-start h-100 bg-white d-flex flex-column">
-                                <div class="text-warning mb-3 small">
-                                    @for($i = 1; $i <= 5; $i++)
-                                        @if($i <= ($testimonial->rating ?? 5))
-                                            {{-- একটিভ বা ভরাট স্টার --}}
-                                            <i class="fa-solid fa-star"></i>
-                                        @else
-                                            {{-- ইন-একটিভ বা খালি স্টার --}}
-                                            <i class="fa-regular fa-star text-muted opacity-50"></i>
-                                        @endif
-                                    @endfor
+            <div class="row">
+                <div class="col-xl-6">
+                    <!-- Award Image Box Start -->
+                    <div class="award-image-box wow fadeInUp" data-wow-delay="0.2s">
+                        <!-- Award Image Start -->
+                        <div class="award-image">
+                            <figure class="image-anime">
+                                <img src="{{asset('/Frontend/')}}/images/our-awards-image.jpg" alt="">
+                            </figure>
+                        </div>
+                        <!-- Award Image End -->
+
+                        <!-- Award CTA Box Start -->
+                        <div class="award-cta-box">
+                            <div class="award-cta-box-content">
+                                <h3>Connect With Our Experts to Bring Your Dream Space to Life</h3>
+                            </div>
+                            <div class="award-cta-box-btn">
+                                <a href="contact.html" class="btn-default">Contact Us</a>
+                            </div>
+                        </div>
+                        <!-- Award CTA Box End -->
+                    </div>
+                    <!-- Award Image Box End -->
+                </div>
+
+                <div class="col-xl-6">
+                    <!-- Award Item List Start -->
+                    <div class="award-item-list">
+                        <!-- Award Item Start -->
+                        <div class="award-item wow fadeInUp">
+                            <div class="award-item-info">
+                                <div class="award-item-image">
+                                    <figure>
+                                        <img src="{{asset('/Frontend/')}}/images/our-award-item-image-1.png" alt="">
+                                    </figure>
                                 </div>
-                                <p class="text-secondary small flex-grow-1 mb-3" style="line-height: 1.6;">
-                                    "{!! strip_tags($testimonial->review ?? $testimonial->review) !!}"
-                                </p>
-                                <hr class="my-3 opacity-25">
-                                <div class="mt-auto d-flex align-items-center gap-3">
-                                    <div class="flex-shrink-0">
-                                        @if(!empty($testimonial->image) && file_exists($testimonial->image))
-                                            <img class="rounded-circle object-cover shadow-sm"
-                                                 src="{{ asset($testimonial->image) }}"
-                                                 alt="{{ $testimonial->name }}"
-                                                 style="width: 48px; height: 48px; object-fit: cover; border: 2px solid #fff;">
-                                        @else
-                                            <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold text-white bg-brand-soft text-brand shadow-sm"
-                                                 style="width: 48px; height: 48px; font-size: 0.95rem; background-color: rgba(var(--bs-primary-rgb), 0.1); border: 2px solid #fff;">
-                                                {{ strtoupper(substr($testimonial->name, 0, 1)) }}
+                                <div class="award-item-cotent">
+                                    <ul>
+                                        <li>2003</li>
+                                    </ul>
+                                    <h3>Award for Creative and Functional Interior Solutions</h3>
+                                </div>
+                            </div>
+                            <div class="award-item-btn">
+                                <a href="contact.html"><img src="{{asset('/Frontend/')}}/images/arrow-primary.svg" alt=""></a>
+                            </div>
+                        </div>
+                        <!-- Award Item End -->
+
+                        <!-- Award Item Start -->
+                        <div class="award-item wow fadeInUp" data-wow-delay="0.2s">
+                            <div class="award-item-info">
+                                <div class="award-item-image">
+                                    <figure>
+                                        <img src="{{asset('/Frontend/')}}/images/our-award-item-image-2.png" alt="">
+                                    </figure>
+                                </div>
+                                <div class="award-item-cotent">
+                                    <ul>
+                                        <li>2010</li>
+                                    </ul>
+                                    <h3>Honour for Pioneering Sustainable and Eco-Friendly Design</h3>
+                                </div>
+                            </div>
+                            <div class="award-item-btn">
+                                <a href="contact.html"><img src="{{asset('/Frontend/')}}/images/arrow-primary.svg" alt=""></a>
+                            </div>
+                        </div>
+                        <!-- Award Item End -->
+
+                        <!-- Award Item Start -->
+                        <div class="award-item wow fadeInUp" data-wow-delay="0.4s">
+                            <div class="award-item-info">
+                                <div class="award-item-image">
+                                    <figure>
+                                        <img src="{{asset('/Frontend/')}}/images/our-award-item-image-3.png" alt="">
+                                    </figure>
+                                </div>
+                                <div class="award-item-cotent">
+                                    <ul>
+                                        <li>2012</li>
+                                    </ul>
+                                    <h3>Award for Excellence in Innovative Residential Interior Design</h3>
+                                </div>
+                            </div>
+                            <div class="award-item-btn">
+                                <a href="contact.html"><img src="{{asset('/Frontend/')}}/images/arrow-primary.svg" alt=""></a>
+                            </div>
+                        </div>
+                        <!-- Award Item End -->
+
+                        <!-- Award Item Start -->
+                        <div class="award-item wow fadeInUp" data-wow-delay="0.6s">
+                            <div class="award-item-info">
+                                <div class="award-item-image">
+                                    <figure>
+                                        <img src="{{asset('/Frontend/')}}/images/our-award-item-image-4.png" alt="">
+                                    </figure>
+                                </div>
+                                <div class="award-item-cotent">
+                                    <ul>
+                                        <li>2015</li>
+                                    </ul>
+                                    <h3>Honour for Innovative Approaches to Architecture Design</h3>
+                                </div>
+                            </div>
+                            <div class="award-item-btn">
+                                <a href="contact.html"><img src="{{asset('/Frontend/')}}/images/arrow-primary.svg" alt=""></a>
+                            </div>
+                        </div>
+                        <!-- Award Item End -->
+                    </div>
+                    <!-- Award Item List End -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Our Awards Section End -->
+
+    <!-- Our Pricing Section Start -->
+    <div class="our-pricing">
+        <div class="container">
+            <div class="row section-row">
+                <div class="col-lg-12">
+                    <!-- Section Title Start -->
+                    <div class="section-title section-title-center">
+                        <h3 class="wow fadeInUp">Our Pricing Plans</h3>
+                        <h2 class="text-anime-style-3" data-cursor="-opaque">Simple & Transparent Pricing</h2>
+                        <p class="wow fadeInUp" data-wow-delay="0.2s">We believe in honest pricing with no hidden costs. Our clear packages are designed to offer complete transparency and value at every stage of your project.</p>
+                    </div>
+                    <!-- Section Title End -->
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-xl-4 col-md-6">
+                    <!-- Pricing Item Start -->
+                    <div class="pricing-item wow fadeInUp">
+                        <div class="pricing-item-header">
+                            <div class="icon-box">
+                                <img src="{{asset('/Frontend/')}}/images/icon-pricing-1.svg" alt="">
+                            </div>
+                            <div class="pricing-item-title">
+                                <h3>Basic Package</h3>
+                                <p>Per Month</p>
+                            </div>
+                            <div class="pricing-item-content">
+                                <p>This package provides foundational design support to elevate your space effortlessly.</p>
+                            </div>
+                        </div>
+                        <div class="pricing-item-body">
+                            <div class="pricing-item-list">
+                                <h3>What's Included:</h3>
+                                <ul>
+                                    <li>Premium 3D visuals & moodboards</li>
+                                    <li>Material sourcing & vendor manages</li>
+                                </ul>
+                            </div>
+                            <div class="pricing-item-price">
+                                <h2>$1999.00 <sub>/Monthly</sub></h2>
+                            </div>
+                            <div class="pricing-item-btn">
+                                <a href="contact.html" class="btn-default">Get Started With Plan</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Pricing Item End -->
+                </div>
+
+                <div class="col-xl-4 col-md-6">
+                    <!-- Pricing Item Start -->
+                    <div class="pricing-item wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="pricing-item-header">
+                            <div class="icon-box">
+                                <img src="{{asset('/Frontend/')}}/images/icon-pricing-2.svg" alt="">
+                            </div>
+                            <div class="pricing-item-title">
+                                <h3>Standard Package</h3>
+                                <p>Per Month</p>
+                            </div>
+                            <div class="pricing-item-content">
+                                <p>This package provides foundational design support to elevate your space effortlessly.</p>
+                            </div>
+                        </div>
+                        <div class="pricing-item-body">
+                            <div class="pricing-item-list">
+                                <h3>What's Included:</h3>
+                                <ul>
+                                    <li>Premium 3D visuals & moodboards</li>
+                                    <li>Material sourcing & vendor manages</li>
+                                </ul>
+                            </div>
+                            <div class="pricing-item-price">
+                                <h2>$2999.00 <sub>/Monthly</sub></h2>
+                            </div>
+                            <div class="pricing-item-btn">
+                                <a href="contact.html" class="btn-default">Get Started With Plan</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Pricing Item End -->
+                </div>
+
+                <div class="col-xl-4 col-md-6">
+                    <!-- Pricing Item Start -->
+                    <div class="pricing-item wow fadeInUp" data-wow-delay="0.4s">
+                        <div class="pricing-item-header">
+                            <div class="icon-box">
+                                <img src="{{asset('/Frontend/')}}/images/icon-pricing-3.svg" alt="">
+                            </div>
+                            <div class="pricing-item-title">
+                                <h3>Premium Package</h3>
+                                <p>Per Month</p>
+                            </div>
+                            <div class="pricing-item-content">
+                                <p>This package provides foundational design support to elevate your space effortlessly.</p>
+                            </div>
+                        </div>
+                        <div class="pricing-item-body">
+                            <div class="pricing-item-list">
+                                <h3>What's Included:</h3>
+                                <ul>
+                                    <li>Premium 3D visuals & moodboards</li>
+                                    <li>Material sourcing & vendor manages</li>
+                                </ul>
+                            </div>
+                            <div class="pricing-item-price">
+                                <h2>$10999.00 <sub>/Monthly</sub></h2>
+                            </div>
+                            <div class="pricing-item-btn">
+                                <a href="contact.html" class="btn-default">Get Started With Plan</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Pricing Item End -->
+                </div>
+
+                <div class="col-lg-12">
+                    <!-- Pricing Benifit List Start -->
+                    <div class="pricing-benefit-list wow fadeInUp" data-wow-delay="0.6s">
+                        <ul>
+                            <li><img src="{{asset('/Frontend/')}}/images/icon-pricing-benefit-1.svg" alt="">Get 30 day free trial</li>
+                            <li><img src="{{asset('/Frontend/')}}/images/icon-pricing-benefit-2.svg" alt="">No any hidden fee pay</li>
+                            <li><img src="{{asset('/Frontend/')}}/images/icon-pricing-benefit-3.svg" alt="">You can cancel anytime </li>
+                        </ul>
+                    </div>
+                    <!-- Pricing Benifit List End -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Our Pricing Section End -->
+
+    <!-- Our Testimonials Section Start -->
+    <div class="our-testimonials">
+        <div class="container">
+            <div class="row section-row">
+                <div class="col-lg-12">
+                    <!-- Section Title Start -->
+                    <div class="section-title section-title-center">
+                        <h3 class="wow fadeInUp">Our Testimonials</h3>
+                        <h2 class="text-anime-style-3" data-cursor="-opaque">Voices of Appreciation from Our Happy Clients</h2>
+                    </div>
+                    <!-- Section Title End -->
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-xl-4 col-md-6">
+                    <!-- Testimonial Image Box Start -->
+                    <div class="testimonial-image-box wow fadeInUp">
+                        <!-- Testimonial Image Start -->
+                        <div class="testimonial-image">
+                            <figure class="image-anime">
+                                <img src="{{asset('/Frontend/')}}/images/our-testimonial-image.jpg" alt="">
+                            </figure>
+                        </div>
+                        <!-- Testimonial Image End -->
+
+                        <!-- Testimonial Client Box Start -->
+                        <div class="testimonial-client-box">
+                            <!-- Satisfy Client Images Start -->
+                            <div class="satisfy-client-images">
+                                <div class="satisfy-client-image">
+                                    <figure class="image-anime">
+                                        <img src="{{asset('/Frontend/')}}/images/author-1.jpg" alt="">
+                                    </figure>
+                                </div>
+                                <div class="satisfy-client-image">
+                                    <figure class="image-anime">
+                                        <img src="{{asset('/Frontend/')}}/images/author-2.jpg" alt="">
+                                    </figure>
+                                </div>
+                                <div class="satisfy-client-image">
+                                    <figure class="image-anime">
+                                        <img src="{{asset('/Frontend/')}}/images/author-3.jpg" alt="">
+                                    </figure>
+                                </div>
+
+                                <div class="satisfy-client-image">
+                                    <figure class="image-anime">
+                                        <img src="{{asset('/Frontend/')}}/images/author-4.jpg" alt="">
+                                    </figure>
+                                </div>
+
+                                <div class="satisfy-client-image add-more">
+                                    <h3><span class="counter">15</span>+</h3>
+                                </div>
+                            </div>
+                            <!-- Satisfy Client Images End -->
+
+                            <div class="testimonial-client-box-content">
+                                <h3>Satisfied Customers Across Regions</h3>
+                            </div>
+                        </div>
+                        <!-- Testimonial Client Box End -->
+                    </div>
+                    <!-- Testimonial Image Box End -->
+                </div>
+
+                <div class="col-xl-8 col-md-6">
+                    <!-- Testimonial Slider Start -->
+                    <div class="testimonial-slider wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="swiper">
+                            <div class="swiper-wrapper" data-cursor-text="Drag">
+                                <!-- Testimonial Slide Start -->
+                                <div class="swiper-slide">
+                                    <!-- Testimonial Item Start -->
+                                    <div class="testimonial-item">
+                                        <div class="testimonial-item-header">
+                                            <div class="testimonial-item-logo">
+                                                <img src="{{asset('/Frontend/')}}/images/testimonial-company-logo-1.svg" alt="">
                                             </div>
-                                        @endif
+                                            <div class="testimonial-item-quote">
+                                                <img src="{{asset('/Frontend/')}}/images/testimonial-item-quote.svg" alt="">
+                                            </div>
+                                        </div>
+                                        <div class="testimonial-item-body">
+                                            <div class="testimonial-item-content">
+                                                <p>“ Working with this team was one of the best decisions we made during home renovation. They took time to truly understand our lifestyle & the challenges we faced with space “</p>
+                                            </div>
+                                            <div class="testimonial-author-content">
+                                                <h3>Brooklyn Simmons</h3>
+                                                <p>Homeowner</p>
+                                            </div>
+                                        </div>
                                     </div>
+                                    <!-- Testimonial Item End -->
+                                </div>
+                                <!-- Testimonial Slide End -->
 
-                                    <div class="user-info">
-                                        <strong class="text-dark d-block mb-0" style="font-size: 0.95rem; line-height: 1.2;">{{ $testimonial->name }}</strong>
-                                        <span class="text-muted fs-7 d-block mt-0.5" style="font-size: 0.8rem;">{{ $testimonial->designation ?? 'Verified Client' }}</span>
+                                <!-- Testimonial Slide Start -->
+                                <div class="swiper-slide">
+                                    <!-- Testimonial Item Start -->
+                                    <div class="testimonial-item">
+                                        <div class="testimonial-item-header">
+                                            <div class="testimonial-item-logo">
+                                                <img src="{{asset('/Frontend/')}}/images/testimonial-company-logo-2.svg" alt="">
+                                            </div>
+                                            <div class="testimonial-item-quote">
+                                                <img src="{{asset('/Frontend/')}}/images/testimonial-item-quote.svg" alt="">
+                                            </div>
+                                        </div>
+                                        <div class="testimonial-item-body">
+                                            <div class="testimonial-item-content">
+                                                <p>“ Their team redesigned our office space with creativity and precision. The result is a functional, modern environment that has improved both productivity and aesthetics. ”</p>
+                                            </div>
+                                            <div class="testimonial-author-content">
+                                                <h3>Leslie Alexander</h3>
+                                                <p>Business Owner</p>
+                                            </div>
+                                        </div>
                                     </div>
+                                    <!-- Testimonial Item End -->
+                                </div>
+                                <!-- Testimonial Slide End -->
+
+                                <!-- Testimonial Slide Start -->
+                                <div class="swiper-slide">
+                                    <!-- Testimonial Item Start -->
+                                    <div class="testimonial-item">
+                                        <div class="testimonial-item-header">
+                                            <div class="testimonial-item-logo">
+                                                <img src="{{asset('/Frontend/')}}/images/testimonial-company-logo-3.svg" alt="">
+                                            </div>
+                                            <div class="testimonial-item-quote">
+                                                <img src="{{asset('/Frontend/')}}/images/testimonial-item-quote.svg" alt="">
+                                            </div>
+                                        </div>
+                                        <div class="testimonial-item-body">
+                                            <div class="testimonial-item-content">
+                                                <p>“ Our stay was magical! Waking up to the sounds nature while enjoying comfort of bed was the best of worlds. The team made everything seamless, from check-in to organizing.”</p>
+                                            </div>
+                                            <div class="testimonial-author-content">
+                                                <h3>Kristin Watson</h3>
+                                                <p>Homeowner</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Testimonial Item End -->
+                                </div>
+                                <!-- Testimonial Slide End -->
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonial Slider End -->
+                </div>
+
+                <div class="col-lg-12">
+                    <!-- Section Footer Text Start -->
+                    <div class="section-footer-text section-satisfy-img wow fadeInUp" data-wow-delay="0.4s">
+                        <!-- Satisfy Client Images Start -->
+                        <div class="satisfy-client-images">
+                            <div class="satisfy-client-image">
+                                <figure class="image-anime">
+                                    <img src="{{asset('/Frontend/')}}/images/author-1.jpg" alt="">
+                                </figure>
+                            </div>
+                            <div class="satisfy-client-image add-more">
+                                <i><img src="{{asset('/Frontend/')}}/images/icon-phone-white.svg" alt=""></i>
+                            </div>
+                        </div>
+                        <!-- Satisfy Client Images End -->
+                        <p>Experience design where vision and precision come together beautifully - <a href="contact.html">Contact Us Today</a></p>
+                        <ul>
+                            <li><span class="counter">4.9</span>/5</li>
+                            <li>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </li>
+                            <li>Over 4200 Reviews</li>
+                        </ul>
+                    </div>
+                    <!-- Section Footer Text End -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Our Testimonials Section End -->
+
+    <!-- Our Faqs Section Start -->
+    <div class="our-faqs">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-5">
+                    <!-- Faqs Content Start -->
+                    <div class="faqs-content">
+                        <!-- Section Title Start -->
+                        <div class="section-title">
+                            <h3 class="wow fadeInUp">Frequently Asked Questions</h3>
+                            <h2 class="text-anime-style-3" data-cursor="-opaque">Your Design Questions Clearly Explained</h2>
+                        </div>
+                        <!-- Section Title End -->
+
+                        <!-- Contact Us Circle Start -->
+                        <div class="contact-us-circle wow fadeInUp" data-wow-delay="0.2s">
+                            <a href="contact.html">
+                                <img src="{{asset('/Frontend/')}}/images/contact-us-circle.svg" alt="">
+                            </a>
+                        </div>
+                        <!-- Contact Us Circle End -->
+                    </div>
+                    <!-- Faqs Content End -->
+                </div>
+
+                <div class="col-xl-7">
+                    <!-- FAQ Accordion Start -->
+                    <div class="faq-accordion" id="faqaccordion">
+                        <!-- FAQ Item Start -->
+                        <div class="accordion-item wow fadeInUp">
+                            <h2 class="accordion-header" id="heading1">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">
+                                    Q1. Can you work with my existing furniture or layout?
+                                </button>
+                            </h2>
+                            <div id="collapse1" class="accordion-collapse collapse show" role="region" aria-labelledby="heading1" data-bs-parent="#faqaccordion">
+                                <div class="accordion-body">
+                                    <p>Absolutely. We can incorporate your existing furniture, décor, and layout preferences into the new design to maintain continuity and budget efficiency.</p>
                                 </div>
                             </div>
                         </div>
-                    @endforeach
+                        <!-- FAQ Item End -->
+
+                        <!-- FAQ Item Start -->
+                        <div class="accordion-item wow fadeInUp" data-wow-delay="0.2s">
+                            <h2 class="accordion-header" id="heading2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
+                                    Q2. What is the estimated cost for a design project?
+                                </button>
+                            </h2>
+                            <div id="collapse2" class="accordion-collapse collapse" role="region" aria-labelledby="heading2" data-bs-parent="#faqaccordion">
+                                <div class="accordion-body">
+                                    <p>Absolutely. We can incorporate your existing furniture, décor, and layout preferences into the new design to maintain continuity and budget efficiency.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FAQ Item End -->
+
+                        <!-- FAQ Item Start -->
+                        <div class="accordion-item wow fadeInUp" data-wow-delay="0.4s">
+                            <h2 class="accordion-header" id="heading3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">
+                                    Q3. Do you offer both residential and commercial design services?
+                                </button>
+                            </h2>
+                            <div id="collapse3" class="accordion-collapse collapse" role="region" aria-labelledby="heading3" data-bs-parent="#faqaccordion">
+                                <div class="accordion-body">
+                                    <p>Absolutely. We can incorporate your existing furniture, décor, and layout preferences into the new design to maintain continuity and budget efficiency.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FAQ Item End -->
+
+                        <!-- FAQ Item Start -->
+                        <div class="accordion-item wow fadeInUp" data-wow-delay="0.6s">
+                            <h2 class="accordion-header" id="heading4">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4" aria-expanded="false" aria-controls="collapse4">
+                                    Q4. Will I be involved in selecting materials and finishes?
+                                </button>
+                            </h2>
+                            <div id="collapse4" class="accordion-collapse collapse" role="region" aria-labelledby="heading4" data-bs-parent="#faqaccordion">
+                                <div class="accordion-body">
+                                    <p>Absolutely. We can incorporate your existing furniture, décor, and layout preferences into the new design to maintain continuity and budget efficiency.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FAQ Item End -->
+
+                        <!-- FAQ Item Start -->
+                        <div class="accordion-item wow fadeInUp" data-wow-delay="0.8s">
+                            <h2 class="accordion-header" id="heading5">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5" aria-expanded="false" aria-controls="collapse5">
+                                    Q5. Can you handle end-to-end execution along with design?
+                                </button>
+                            </h2>
+                            <div id="collapse5" class="accordion-collapse collapse" role="region" aria-labelledby="heading5" data-bs-parent="#faqaccordion">
+                                <div class="accordion-body">
+                                    <p>Absolutely. We can incorporate your existing furniture, décor, and layout preferences into the new design to maintain continuity and budget efficiency.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- FAQ Item End -->
+                    </div>
+                    <!-- FAQ Accordion End -->
+                </div>
+
+                <div class="col-lg-12">
+                    <!-- Faqs Counter List Start -->
+                    <div class="faqs-counter-list wow fadeInUp" data-wow-delay="0.2s">
+                        <!-- Faqs Counter Item Start -->
+                        <div class="faqs-counter-item">
+                            <h2><span class="counter">55</span>+</h2>
+                            <p>Expert Team Members</p>
+                        </div>
+                        <!-- Faqs Counter Item End -->
+
+                        <!-- Faqs Counter Item Start -->
+                        <div class="faqs-counter-item">
+                            <h2><span class="counter">250</span>+</h2>
+                            <p>Completed Projects</p>
+                        </div>
+                        <!-- Faqs Counter Item End -->
+
+                        <!-- Faqs Counter Item Start -->
+                        <div class="faqs-counter-item">
+                            <h2><span class="counter">300</span>+</h2>
+                            <p>3D Renderings Delivered</p>
+                        </div>
+                        <!-- Faqs Counter Item End -->
+
+                        <!-- Faqs Counter Item Start -->
+                        <div class="faqs-counter-item">
+                            <h2><span class="counter">98</span>%</h2>
+                            <p>Client Satisfaction Rate</p>
+                        </div>
+                        <!-- Faqs Counter Item End -->
+
+                        <!-- Faqs Counter Item Start -->
+                        <div class="faqs-counter-item">
+                            <h2><span class="counter">250</span>+</h2>
+                            <p>Vendor & Material Partners</p>
+                        </div>
+                        <!-- Faqs Counter Item End -->
+                    </div>
+                    <!-- Faqs Counter List End -->
                 </div>
             </div>
-
         </div>
-    </section>
+    </div>
+    <!-- Our Faqs Section End -->
 
-    <!-- ================= Latest Articles ================= -->
-    <section class="py-5">
+    <!-- Our Blog Section Start -->
+    <div class="our-blog">
         <div class="container">
-            <!-- Filter / Top Bar (Optional but gives a premium feel) -->
-            <div class="d-flex flex-wrap justify-content-between align-items-center mb-5 pb-2 border-bottom reveal">
-                <div>
-                    <h3 class="fw-bold mb-1" style="color: #1a1a1a;">Latest Articles</h3>
+            <div class="row section-row align-items-center">
+                <div class="col-xl-6">
+                    <!-- Section Title Start -->
+                    <div class="section-title">
+                        <h3 class="wow fadeInUp">Latest Blogs</h3>
+                        <h2 class="text-anime-style-3" data-cursor="-opaque">Explore the Latest Trends and Expert Insights</h2>
+                    </div>
+                    <!-- Section Title End -->
                 </div>
-                <div class="mt-3 mt-md-0">
-                    <a href="#" class="btn btn-brand-soft btn-sm px-3 py-1.5 rounded-pill fw-medium text-decoration-none small transition-all">
-                        View All <i class="fa-solid fa-chevron-right ms-1 opacity-75" style="font-size: 0.7rem;"></i>
-                    </a>
+
+                <div class="col-xl-6">
+                    <!-- Section Content Button Start -->
+                    <div class="section-content-btn">
+                        <!-- Section Title Content Start -->
+                        <div class="section-title-content wow fadeInUp" data-wow-delay="0.2s">
+                            <p>Dive into curated articles and guides that help you understand design possibilities and make informed choices for your spaces.</p>
+                        </div>
+                        <!-- Section Title Content End -->
+
+                        <!-- Section Button Start -->
+                        <div class="section-btn wow fadeInUp" data-wow-delay="0.4s">
+                            <a href="blog.html" class="btn-default">View All Blogs</a>
+                        </div>
+                        <!-- Section Button End -->
+                    </div>
+                    <!-- Section Content Button End -->
                 </div>
             </div>
-            <style>
-                .btn-brand-soft {
-                    background-color: rgba(var(--bs-primary-rgb), 0.1);
-                    color: var(--brand-color, #5e35b1);
-                }
-                .btn-brand-soft:hover {
-                    background-color: var(--brand-color, #5e35b1);
-                    color: #fff;
-                }
-            </style>
 
-            <!-- Blog Grid -->
-            <div class="row g-4">
-                <!-- Blog Post 1 -->
-                @foreach($articles as $article)
-                <div class="col-md-6 col-lg-4 reveal">
-                    @include('frontEnd.component.articleCard',[ 'article' => $article ])
+            <div class="row">
+                <div class="col-xl-4 col-md-6">
+                    <!-- Post Item Start -->
+                    <div class="post-item wow fadeInUp">
+                        <!-- Post Featured Image Start-->
+                        <div class="post-featured-image">
+                            <a href="blog-single.html" data-cursor-text="View">
+                                <figure class="image-anime">
+                                    <img src="{{asset('/Frontend/')}}/images/post-1.jpg" alt="">
+                                </figure>
+                            </a>
+                            <div class="post-item-tags">
+                                <a href="blog-single.html">Interior Design</a>
+                            </div>
+                        </div>
+                        <!-- Post Featured Image End -->
+
+                        <!-- Post Item Body Start -->
+                        <div class="post-item-body">
+                            <div class="post-item-content">
+                                <h2><a href="blog-single.html">How to Choose the Perfect Furniture for Every Room</a></h2>
+                            </div>
+                            <div class="post-item-btn">
+                                <a href="blog-single.html" class="readmore-btn">Read More</a>
+                            </div>
+                        </div>
+                        <!-- Post Item Body End -->
+                    </div>
+                    <!-- Post Item End -->
                 </div>
-                @endforeach
 
+                <div class="col-xl-4 col-md-6">
+                    <!-- Post Item Start -->
+                    <div class="post-item wow fadeInUp" data-wow-delay="0.2s">
+                        <!-- Post Featured Image Start-->
+                        <div class="post-featured-image">
+                            <a href="blog-single.html" data-cursor-text="View">
+                                <figure class="image-anime">
+                                    <img src="{{asset('/Frontend/')}}/images/post-2.jpg" alt="">
+                                </figure>
+                            </a>
+                            <div class="post-item-tags">
+                                <a href="blog-single.html">Interior Materials</a>
+                            </div>
+                        </div>
+                        <!-- Post Featured Image End -->
+
+                        <!-- Post Item Body Start -->
+                        <div class="post-item-body">
+                            <div class="post-item-content">
+                                <h2><a href="blog-single.html">A Complete Guide to Interior Design Styles Explained</a></h2>
+                            </div>
+                            <div class="post-item-btn">
+                                <a href="blog-single.html" class="readmore-btn">Read More</a>
+                            </div>
+                        </div>
+                        <!-- Post Item Body End -->
+                    </div>
+                    <!-- Post Item End -->
+                </div>
+
+                <div class="col-xl-4 col-md-6">
+                    <!-- Post Item Start -->
+                    <div class="post-item wow fadeInUp" data-wow-delay="0.4s">
+                        <!-- Post Featured Image Start-->
+                        <div class="post-featured-image">
+                            <a href="blog-single.html" data-cursor-text="View">
+                                <figure class="image-anime">
+                                    <img src="{{asset('/Frontend/')}}/images/post-3.jpg" alt="">
+                                </figure>
+                            </a>
+                            <div class="post-item-tags">
+                                <a href="blog-single.html">Architectural Innovation</a>
+                            </div>
+                        </div>
+                        <!-- Post Featured Image End -->
+
+                        <!-- Post Item Body Start -->
+                        <div class="post-item-body">
+                            <div class="post-item-content">
+                                <h2><a href="blog-single.html">How to Create a Cohesive Interior Design Color Palette</a></h2>
+                            </div>
+                            <div class="post-item-btn">
+                                <a href="blog-single.html" class="readmore-btn">Read More</a>
+                            </div>
+                        </div>
+                        <!-- Post Item Body End -->
+                    </div>
+                    <!-- Post Item End -->
+                </div>
             </div>
         </div>
-    </section>
-
-    <!-- ================= INDUSTRIAL CTA ================= -->
-    <section class="py-5 bg-white">
-        <div class="container">
-            <div class="glass p-5 text-center reveal" style="background: linear-gradient(135deg, rgba(15,76,129,.98), rgba(0,174,239,.9)); color: #fff; border-radius: 28px;">
-                <h2 class="section-title mb-3 fw-bold" style="color:#fff;">Deploy Immediate Operational Excellence</h2>
-                <p class="lead mb-4 mx-auto text-white-50 fs-6" style="max-width: 650px;">Connect with our scheduling office. Our localized field technical units will prepare deployment scopes and clear estimation brackets for your estate.</p>
-                <a href="{{route('contact')}}" class="btn btn-light rounded-pill px-5 py-3 fw-bold text-brand shadow-md">
-                    Instant Quote Engine <i class="fa-solid fa-arrow-right ms-2"></i>
-                </a>
-            </div>
-        </div>
-    </section>
+    </div>
+    <!-- Our Blog Section End -->
 @endsection
 
-@push('css')
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
 
-@endpush
+
+{{--@php
+    $sliderCount = $sliders->count();
+@endphp
+
+<div class="hero-slider owl-carousel owl-theme" data-slider-count="{{ $sliders->count() }}">
+    @foreach($sliders as $slider)
+        <div class="hero dark-section">
+            <img
+                src="{{ asset($slider->image) }}"
+                alt="{{ $slider->heading_one }}"
+                class="hero-bg-img"
+                loading="{{ $loop->first ? 'eager' : 'lazy' }}"
+                decoding="async"
+            >
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-inner">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="hero-content">
+                            <div class="section-title">
+                                <h3>{{ $slider->heading_top }}</h3>
+                                <h1 data-cursor="-opaque">{{ $slider->heading_one }}</h1>
+                                <div>{!! $slider->description !!}</div>
+                            </div>
+
+                            <div class="hero-body">
+                                <div class="hero-btn">
+                                    <a href="{{ $slider->button_one_url ?: '#' }}" class="btn-default">
+                                        {{ $slider->button_one ?? 'Get Free Quote' }}
+                                    </a>
+                                </div>
+                                <div class="video-play-button">
+                                    <a href="https://www.youtube.com/watch?v=Y-x0efG1seA" class="popup-video" data-cursor-text="Play">
+                                        <i class="fa-solid fa-play"></i>
+                                    </a>
+                                    <p>Watch Our Video</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endforeach
+</div>
+
+<style>
+    .hero-slider,
+    .hero-slider .owl-stage-outer,
+    .hero-slider .owl-stage,
+    .hero-slider .owl-item {
+        height: 100vh; /* প্রয়োজনমতো desktop height */
+    }
+
+    .hero-slider .hero {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        /*display: flex;*/
+        align-items: center;
+    }
+
+    .hero-slider .hero-bg-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        z-index: 0;
+    }
+
+    .hero-slider .hero-overlay {
+        position: absolute;
+        inset: 0;
+        /*background: rgba(91, 89, 89, 0.45); !* dark-section contrast *!*/
+        z-index: 1;
+    }
+
+    .hero-slider .hero-inner {
+        position: relative;
+        z-index: 2;
+    }
+
+    @media (max-width: 991px) {
+        .hero-slider,
+        .hero-slider .owl-stage-outer,
+        .hero-slider .owl-stage,
+        .hero-slider .owl-item {
+            height: 400px;
+        }
+    }
+</style>
 @push('js')
-    @push('js')
-        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <script>
+        (function () {
+            var attempts = 0;
 
-        <script>
-            $(document).ready(function(){
-                $(".premium-hero-slider").owlCarousel({
-                    items: 1,
-                    loop: true,
-                    autoplay: true,
-                    autoplayTimeout: 5500,
-                    animateOut: 'fadeOut',
-                    animateIn: 'fadeIn',
-                    smartSpeed: 700,
-                    nav: false,
-                    dots: true,
-                    mouseDrag: true,
-                    touchDrag: true
-                });
-            });
-            $(document).ready(function() {
-                $(".premium-client-testimonial").owlCarousel({
-                    loop: true,
-                    autoplay: true,
-                    autoplayTimeout: 0,        // 🚀 ০ দেওয়ার মানে কোনো থামাথামি (delay) থাকবে না
-                    slideTransition: 'linear', // 🚀 অ্যানিমেশন একদম সমান গতিতে (Linear) চলবে
-                    autoplaySpeed: 8000,       // 🚀 স্লাইড স্পিড (মিলিসেকেন্ডে), যত বেশি দেবেন তত আস্তে ও স্মুথলি চলবে
-                    smartSpeed: 8000,
-                    nav: false,
-                    dots: false,               // ❌ ডটস বন্ধ রাখতে হবে, কারণ ডটস থাকলে লাস্ট আইটেম চেনা যায়
-                    margin: 24,
-                    mouseDrag: true,
-                    touchDrag: true,
-                    responsive: {
-                        0: {
-                            items: 1
-                        },
-                        768: {
-                            items: 2
-                        },
-                        992: {
-                            items: 3
-                        }
+            function initHeroSlider() {
+                var $hero = window.jQuery && window.jQuery('.hero-slider');
+
+                if (!$hero || !$hero.length || typeof window.jQuery.fn.owlCarousel !== 'function') {
+                    if (++attempts < 40) {
+                        setTimeout(initHeroSlider, 50);
                     }
-                });
-            });
-        </script>
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                const track = document.getElementById("tickerTrack");
-                const container = document.querySelector(".infinite-ticker-container");
-                if (!track || !container) return;
-
-                // ১. ট্রু ইনফিনিট লুপের জন্য আইটেমগুলো ক্লোন করা (ডাবল করা)
-                const items = Array.from(track.children);
-                items.forEach(item => {
-                    const clone = item.cloneNode(true);
-                    track.appendChild(clone);
-                });
-
-                let speed = 1; // অটো-প্লে স্পিড (বাড়িয়ে কমিয়ে স্পিড কন্ট্রোল করতে পারবেন)
-                let currentX = 0;
-                let isDragging = false;
-                let startX, scrollLeft;
-                let animationFrameId;
-
-                // ২. অটো-প্লে অ্যানিমেশন ফাংশন
-                function step() {
-                    if (!isDragging) {
-                        currentX -= speed;
-
-                        // যদি অর্ধেক ট্র্যাকে চলে যায় (অর্থাৎ অরিজিনাল আইটেম শেষ), রিসেট করো ০ তে
-                        const halfWidth = track.scrollWidth / 2;
-                        if (Math.abs(currentX) >= halfWidth) {
-                            currentX = 0;
-                        }
-                        track.style.transform = `translateX(${currentX}px)`;
-                    }
-                    animationFrameId = requestAnimationFrame(step);
+                    return;
                 }
 
-                // অটো-প্লে শুরু
-                animationFrameId = requestAnimationFrame(step);
+                $hero.each(function () {
+                    var $el = window.jQuery(this);
+                    if ($el.hasClass('owl-loaded') || $el.data('owl-init-done')) return;
+                    $el.data('owl-init-done', true);
 
-                // ৩. মাউস দিয়ে ড্র্যাগ করার লজিক (যাতে লাস্ট আইটেম কখনোই না বোঝা যায়)
-                container.addEventListener("mousedown", (e) => {
-                    isDragging = true;
-                    startX = e.pageX - currentX;
-                    cancelAnimationFrame(animationFrameId);
+                    var count = parseInt($el.attr('data-slider-count'), 10) || $el.children('.hero').length;
+
+                    $el.owlCarousel({
+                        items: 1,
+                        loop: count > 1,
+                        margin: 0,
+                        nav: false,
+                        dots: count > 1,
+                        // autoplay: count > 1,
+                        // autoplayTimeout: 5000,
+                        autoplaySpeed: 800,
+                        smartSpeed: 800,
+                        autoplayHoverPause: false,
+                        mouseDrag: count > 1,
+                        touchDrag: count > 1
+                    });
                 });
+            }
 
-                window.addEventListener("mouseup", () => {
-                    if (!isDragging) return;
-                    isDragging = false;
-                    animationFrameId = requestAnimationFrame(step);
-                });
-
-                container.addEventListener("mousemove", (e) => {
-                    if (!isDragging) return;
-                    e.preventDefault();
-                    const x = e.pageX;
-                    currentX = x - startX;
-
-                    const halfWidth = track.scrollWidth / 2;
-                    // ড্র্যাগ করে ডান বা বামে সীমানা পার হলে পজিশন রিসেট
-                    if (currentX > 0) {
-                        currentX = -halfWidth;
-                        startX = x - currentX;
-                    } else if (Math.abs(currentX) >= halfWidth) {
-                        currentX = 0;
-                        startX = x - currentX;
-                    }
-
-                    track.style.transform = `translateX(${currentX}px)`;
-                });
-
-                // টাচ স্ক্রিন (মোবাইল) সাপোর্ট
-                container.addEventListener("touchstart", (e) => {
-                    isDragging = true;
-                    startX = e.touches[0].pageX - currentX;
-                    cancelAnimationFrame(animationFrameId);
-                });
-
-                window.addEventListener("touchend", () => {
-                    if (!isDragging) return;
-                    isDragging = false;
-                    animationFrameId = requestAnimationFrame(step);
-                });
-
-                container.addEventListener("touchmove", (e) => {
-                    if (!isDragging) return;
-                    const x = e.touches[0].pageX;
-                    currentX = x - startX;
-                    const halfWidth = track.scrollWidth / 2;
-                    if (currentX > 0) { currentX = -halfWidth; startX = x - currentX; }
-                    else if (Math.abs(currentX) >= halfWidth) { currentX = 0; startX = x - currentX; }
-                    track.style.transform = `translateX(${currentX}px)`;
-                });
-            });
-        </script>
-    @endpush
-@endpush
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initHeroSlider);
+            } else {
+                initHeroSlider();
+            }
+        })();
+    </script>
+@endpush--}}

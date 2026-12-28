@@ -8,9 +8,9 @@
                 <p class="text-muted small mb-0">Manage website homepage hero sliders, buttons, and text layouts.</p>
             </div>
             <div>
-                <button type="button" class="btn btn-secondary rounded-3 px-4 py-2 fw-semibold" onclick="openCreateModal()">
+                {{--<button type="button" class="btn btn-secondary rounded-3 px-4 py-2 fw-semibold" onclick="openCreateModal()">
                     <i class="ri-add-line"></i> Add New Slider
-                </button>
+                </button>--}}
             </div>
         </div>
 
@@ -66,14 +66,14 @@
                                         <button type="button" class="btn btn-sm btn-success border rounded-2 text-white" onclick="openEditModal(this, '{{ $slider->id }}')">
                                             <i class="ri-edit-line"></i>
                                         </button>
-                                        <button type="button" class="btn btn-sm btn-danger border rounded-2 text-white" onclick="deleteSliderItem('{{ $slider->id }}')">
+                                       {{-- <button type="button" class="btn btn-sm btn-danger border rounded-2 text-white" onclick="deleteSliderItem('{{ $slider->id }}')">
                                             <i class="ri-delete-bin-line"></i>
-                                        </button>
+                                        </button>--}}
                                     </div>
-                                    <form id="delete-form-{{ $slider->id }}" action="{{ route('admin.slider.delete', $slider->id) }}" method="POST" class="d-none">
+                                    {{--<form id="delete-form-{{ $slider->id }}" action="{{ route('admin.slider.delete', $slider->id) }}" method="POST" class="d-none">
                                         @csrf
                                         @method('DELETE')
-                                    </form>
+                                    </form>--}}
                                 </td>
                             </tr>
                         @empty
