@@ -164,6 +164,9 @@
                                 </li>
                             @endcan
                             <li class="sub-nav-item">
+                                <a class="sub-nav-link" href="{{route('admin.home.page')}}">Home Page</a>
+                            </li>
+                            <li class="sub-nav-item">
                                 <a class="sub-nav-link" href="{{route('admin.about.us')}}">About Us</a>
                             </li>
                         </ul>

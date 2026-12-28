@@ -56,9 +56,6 @@
     <link href="{{asset('/Frontend/')}}/css/custom.css" rel="stylesheet" media="screen">
     @yield('css')
     @stack('css')
-<!-- Head -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
 </head>
 <body>
 {{--<!-- Preloader Start -->

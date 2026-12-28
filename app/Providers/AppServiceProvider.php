@@ -20,10 +20,11 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Protiti view/component-e query na kore request-e ekbar
+        $this->app->scoped('web_setting', fn () => WebSetting::latest()->first());
+
         View::composer(['*'],function ($view){
-            $view->with([
-                'web_setting' => WebSetting::latest()->first(),
-            ]);
+            $view->with('web_setting', app('web_setting'));
         });
 
         View::composer('frontEnd.layout.app', function ($view) {

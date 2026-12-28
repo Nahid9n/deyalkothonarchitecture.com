@@ -115,7 +115,7 @@
                         <div class="about-us-footer wow fadeInUp" data-wow-delay="0.8s">
                             <!-- About Us Button Start -->
                             <div class="about-us-btn">
-                                <a href="contact.html" class="btn-default">Contact now</a>
+                                <a href="{{ route('contact') }}" class="btn-default">Contact now</a>
                             </div>
                             <!-- About Us Button End -->
 
@@ -133,7 +133,7 @@
                                     </div>
                                 </div>
                                 <!-- Satisfy Client Images End -->
-                                <p>Let's make something great work together. <a href="contact.html">Get Free Quote</a></p>
+                                <p>Let's make something great work together. <a href="{{ route('contact') }}">Get Free Quote</a></p>
                             </div>
                             <!-- Section Footer Text End -->
                         </div>
@@ -216,7 +216,7 @@
                             <div class="what-we-image-box-2">
                                 <!-- Contact Us Circle Start -->
                                 <div class="contact-us-circle">
-                                    <a href="contact.html">
+                                    <a href="{{ route('contact') }}">
                                         <img src="{{ asset('/Frontend') }}/images/contact-us-circle.svg" alt="">
                                     </a>
                                 </div>
@@ -344,7 +344,7 @@
 
                         <!-- Why Choose Button Start -->
                         <div class="why-choose-btn wow fadeInUp" data-wow-delay="0.6s">
-                            <a href="contact.html" class="btn-default">Get in Touch</a>
+                            <a href="{{ route('contact') }}" class="btn-default">Get in Touch</a>
                         </div>
                         <!-- Why Choose Button End -->
                     </div>
@@ -358,7 +358,7 @@
                         <div class="why-choose-image-box-1">
                             <!-- Contact Us Circle Start -->
                             <div class="contact-us-circle">
-                                <a href="contact.html">
+                                <a href="{{ route('contact') }}">
                                     <img src="{{ asset('/Frontend') }}/images/contact-us-circle.svg" alt="">
                                 </a>
                             </div>
@@ -411,7 +411,7 @@
                             </div>
                         </div>
                         <!-- Satisfy Client Images End -->
-                        <p>Let's make something great work together. <a href="contact.html">Get Free Quote</a></p>
+                        <p>Let's make something great work together. <a href="{{ route('contact') }}">Get Free Quote</a></p>
                     </div>
                     <!-- Section Footer Text End -->
                 </div>
@@ -561,7 +561,7 @@
                                 </div>
                             </div>
                             <!-- Satisfy Client Images End -->
-                            <p>Let's make something great work together. <a href="contact.html">Get Free Quote</a></p>
+                            <p>Let's make something great work together. <a href="{{ route('contact') }}">Get Free Quote</a></p>
                         </div>
                         <!-- Section Footer Text End -->
                     </div>
@@ -596,7 +596,7 @@
 
                         <!-- Section Button Start -->
                         <div class="section-btn wow fadeInUp" data-wow-delay="0.4s">
-                            <a href="contact.html" class="btn-default">Contact Us</a>
+                            <a href="{{ route('contact') }}" class="btn-default">Contact Us</a>
                         </div>
                         <!-- Section Button End -->
                     </div>
@@ -712,7 +712,7 @@
                             </div>
                         </div>
                         <!-- Satisfy Client Images End -->
-                        <p>Let's make something great work together. <a href="contact.html">Get Free Quote</a></p>
+                        <p>Let's make something great work together. <a href="{{ route('contact') }}">Get Free Quote</a></p>
                     </div>
                     <!-- Section Footer Text End -->
                 </div>
@@ -738,7 +738,7 @@
 
                         <!-- CTA Button Start -->
                         <div class="cta-btn wow fadeInUp" data-wow-delay="0.4s">
-                            <a href="contact.html" class="btn-default">Contact Us</a>
+                            <a href="{{ route('contact') }}" class="btn-default">Contact Us</a>
                         </div>
                         <!-- CTA Button End -->
                     </div>

@@ -38,7 +38,7 @@ class ImageUpload
             $img->resize($width, $height);
         } elseif ($width || $height) {
             // Smart scale maintaining aspect ratio
-            $img->scale(width: $width, height: $height);
+            $img->scaleDown(width: $width, height: $height);
     }
 
         // 5. Save the image to the destination as WebP (Intervention v3 syntax)

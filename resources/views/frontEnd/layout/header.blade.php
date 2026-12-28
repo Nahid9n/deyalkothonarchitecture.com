@@ -60,7 +60,7 @@
 
                     <!-- Header Btn Start -->
                     <div class="header-btn">
-                        <a href="contact.html" class="btn-default">Contact Us</a>
+                        <a href="{{ route('contact') }}" class="btn-default">Contact Us</a>
                     </div>
                     <!-- Header Btn End -->
                 </div>

@@ -2,9 +2,9 @@
     <!-- Service Image Start -->
     <div class="service-item-image">
         @if($service->hero_image)
-            <img src="{{ asset($service->hero_image) }}" alt="{{ $service->name }}">
+            <img loading="lazy" src="{{ asset($service->hero_image) }}" alt="{{ $service->name }}">
         @else
-            <img src="{{ asset('assets/images/default.jpg') }}" alt="Default">
+            <img loading="lazy" src="{{ asset('default.jpg') }}" alt="Default">
         @endif
     </div>
     <!-- Service Image End -->
@@ -13,7 +13,7 @@
     <div class="service-item-body">
         <!-- Icon Box Start -->
         <div class="icon-box">
-            <img src="{{ asset('/Frontend') }}/images/icon-service-item-1.svg" alt="">
+            <img loading="lazy" src="{{ asset('/Frontend') }}/images/icon-service-item-1.svg" alt="">
         </div>
         <!-- Icon Box End -->
 
@@ -29,7 +29,7 @@
             <!-- Service Readmore Button Start -->
             <div class="service-item-btn">
                 <a href="{{route('service.details',$service->slug)}}">
-                    <img src="{{ asset('/Frontend') }}/images/arrow-primary.svg" alt="">
+                    <img loading="lazy" src="{{ asset('/Frontend') }}/images/arrow-primary.svg" alt="">
                 </a>
             </div>
             <!-- Service Readmore Button End -->

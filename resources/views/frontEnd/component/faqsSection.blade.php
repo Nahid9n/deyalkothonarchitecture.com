@@ -14,7 +14,7 @@
                     <!-- Contact Us Circle Start -->
                     <div class="contact-us-circle wow fadeInUp" data-wow-delay="0.2s">
                         <a href="{{route('contact')}}">
-                            <img src="{{ asset('/Frontend') }}/images/contact-us-circle.svg" alt="">
+                            <img loading="lazy" src="{{ asset('/Frontend') }}/images/contact-us-circle.svg" alt="">
                         </a>
                     </div>
                     <!-- Contact Us Circle End -->
@@ -54,22 +54,22 @@
                 <div class="faqs-counter-list wow fadeInUp" data-wow-delay="0.2s">
                     <!-- Faqs Counter Item Start -->
                     <div class="faqs-counter-item">
-                        <h2><span class="counter">{{ $aboutSetting->metric_count_1 }}</span>+</h2>
-                        <p>{{ $aboutSetting->metric_title_1 }}</p>
+                        <h2><span class="counter">{{ $aboutSetting?->metric_count_1 }}</span>+</h2>
+                        <p>{{ $aboutSetting?->metric_title_1 }}</p>
                     </div>
                     <!-- Faqs Counter Item End -->
 
                     <!-- Faqs Counter Item Start -->
                     <div class="faqs-counter-item">
-                        <h2><span class="counter">{{ $aboutSetting->metric_count_2 }}</span>+</h2>
-                        <p>{{ $aboutSetting->metric_title_2 }}</p>
+                        <h2><span class="counter">{{ $aboutSetting?->metric_count_2 }}</span>+</h2>
+                        <p>{{ $aboutSetting?->metric_title_2 }}</p>
                     </div>
                     <!-- Faqs Counter Item End -->
 
                     <!-- Faqs Counter Item Start -->
                     <div class="faqs-counter-item">
-                        <h2><span class="counter">{{ $aboutSetting->metric_count_3 }}</span>+</h2>
-                        <p>{{ $aboutSetting->metric_title_3 }}</p>
+                        <h2><span class="counter">{{ $aboutSetting?->metric_count_3 }}</span>+</h2>
+                        <p>{{ $aboutSetting?->metric_title_3 }}</p>
                     </div>
                     <!-- Faqs Counter Item End -->
 
@@ -82,8 +82,8 @@
 
                     <!-- Faqs Counter Item Start -->
                     <div class="faqs-counter-item">
-                        <h2><span class="counter">{{ $aboutSetting->metric_count_4 }}</span>+</h2>
-                        <p>{{ $aboutSetting->metric_title_4 }}</p>
+                        <h2><span class="counter">{{ $aboutSetting?->metric_count_4 }}</span>+</h2>
+                        <p>{{ $aboutSetting?->metric_title_4 }}</p>
                     </div>
                     <!-- Faqs Counter Item End -->
                 </div>

@@ -149,6 +149,10 @@ Route::prefix('admin')->group(function () {
         Route::post('/reset-password/update', [AdminAuthController::class, 'resetPasswordUpdate'])->name('admin.reset.password.submit');
         Route::get('/profile', [AdminAuthController::class, 'profile'])->name('admin.profile');
         Route::post('/profile-update', [AdminAuthController::class, 'profileUpdate'])->name('admin.profile.update');
+        Route::middleware('can:setting')->group(function () {
+            Route::get('/home-page', [Admin\HomePageController::class, 'edit'])->name('admin.home.page');
+            Route::post('/home-page', [Admin\HomePageController::class, 'update'])->name('admin.home.page.update');
+        });
         Route::get('/about-us', [WebSettingController::class, 'aboutUs'])->name('admin.about.us');
         Route::post('/about-us/update', [WebSettingController::class, 'updateAboutUs'])->name('admin.about.update');
 

@@ -21,11 +21,14 @@ class HomeController extends Controller
 {
     public function index(){
         $slider = Slider::first();
-        $services = Service::with('items')->whereNull('parent_id')->latest()->where('status',1)->get()->take(6);
-        $testimonials = Testimonial::latest()->where('status',1)->get();
-        $articles = Article::latest()->where('status',1)->get()->take(3);
+        $services = Service::where('status',1)->whereNull('parent_id')->latest()->take(6)->get();
+        $projects = \App\Models\ClientProject::where('status',1)->orderBy('serial')->latest()->take(8)->get();
+        $testimonials = Testimonial::where('status',1)->latest()->take(10)->get();
+        $faqs = Faq::where('is_show_home',1)->where('status',1)->get();
+        $articles = Article::with('category')->where('status',1)->latest()->take(3)->get();
         $aboutSetting = AboutSetting::first();
-        return view('frontEnd.home.index',compact('slider','services','testimonials','articles','aboutSetting'));
+        $page = \App\Models\HomePageSetting::content();
+        return view('frontEnd.home.index',compact('slider','services','projects','testimonials','faqs','articles','aboutSetting','page'));
     }
     public function services(){
         $services = Service::where('status',1)->whereNull('parent_id')->latest()->get();

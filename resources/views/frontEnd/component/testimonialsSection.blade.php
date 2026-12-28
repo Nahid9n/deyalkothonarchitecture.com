@@ -18,7 +18,7 @@
                     <!-- Testimonial Image Start -->
                     <div class="testimonial-image">
                         <figure class="image-anime">
-                            <img src="{{ asset('/Frontend') }}/images/our-testimonial-image.jpg" alt="">
+                            <img loading="lazy" src="{{ asset('/Frontend') }}/images/our-testimonial-image.jpg" alt="">
                         </figure>
                     </div>
                     <!-- Testimonial Image End -->
@@ -30,7 +30,7 @@
                             @foreach($testimonials->take(3) as $testimonial)
                             <div class="satisfy-client-image">
                                 <figure class="image-anime">
-                                    <img src="{{ asset('/Frontend') }}/images/author-1.jpg" alt="">
+                                    <img loading="lazy" src="{{ asset('/Frontend') }}/images/author-1.jpg" alt="">
                                 </figure>
                             </div>
                             @endforeach
@@ -63,7 +63,7 @@
                                     <div class="testimonial-item-header">
 
                                         <div class="testimonial-item-quote">
-                                            <img src="{{ asset('/Frontend') }}/images/testimonial-item-quote.svg" alt="">
+                                            <img loading="lazy" src="{{ asset('/Frontend') }}/images/testimonial-item-quote.svg" alt="">
                                         </div>
                                     </div>
                                     <div class="testimonial-item-body">

@@ -183,13 +183,6 @@
 <!-- App Javascript (Require in all Page) -->
 <script src="{{asset('/')}}Backend/assets/js/app.js"></script>
 
-<!-- Vector Map Js -->
-<script src="{{asset('/')}}Backend/assets/vendor/jsvectormap/js/jsvectormap.min.js"></script>
-<script src="{{asset('/')}}Backend/assets/vendor/jsvectormap/maps/world-merc.js"></script>
-<script src="{{asset('/')}}Backend/assets/vendor/jsvectormap/maps/world.js"></script>
-
-<!-- Dashboard Js -->
-<script src="{{asset('/')}}Backend/assets/js/pages/dashboard-analytics.js"></script>
 <script src="{{asset('/')}}Backend/assets/js/sweetalert.js"></script>
 <script>
     document.getElementById('logout-btn').addEventListener('click', function (e) {
@@ -233,6 +226,15 @@
             showConfirmButton: false
         });
     </script>
+@endif
+@if(request()->routeIs('admin.dashboard'))
+<!-- Vector Map Js -->
+<script src="{{asset('/')}}Backend/assets/vendor/jsvectormap/js/jsvectormap.min.js"></script>
+<script src="{{asset('/')}}Backend/assets/vendor/jsvectormap/maps/world-merc.js"></script>
+<script src="{{asset('/')}}Backend/assets/vendor/jsvectormap/maps/world.js"></script>
+
+<!-- Dashboard Js -->
+<script src="{{asset('/')}}Backend/assets/js/pages/dashboard-analytics.js"></script>
 @endif
 @stack('js')
 <script src="{{asset('/')}}Backend/assets/js/summernote.min.js"></script>
