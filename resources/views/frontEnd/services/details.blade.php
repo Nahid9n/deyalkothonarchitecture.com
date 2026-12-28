@@ -58,7 +58,7 @@
                             <div class="sidebar-cta-content">
                                 <h3>Contact Us Now!</h3>
                                 <p>Have a project in mind or need expert advice on architecture and interior design?</p>
-                                <h4>Call At: <a href="tel:{{$web_setting->phone}}">{{$web_setting->phone}}</a></h4>
+                                <h4>Call At: <a href="tel:{{ $service->phone ?: $web_setting?->phone }}">{{ $service->phone ?: $web_setting?->phone }}</a></h4>
                             </div>
                             <!-- Sidebar CTA Content End -->
                         </div>
@@ -80,100 +80,67 @@
 
                         <!-- Service Entry Start -->
                         <div class="service-entry">
-                            <p class="wow fadeInUp">
-                                {{-- Service Details add korte hobe --}}
-                            </p>
+                            @if($service->short_description)<p>{{ $service->short_description }}</p>@endif
+                            {!! $service->long_description !!}
+
+                            @if($service->items->isNotEmpty())
+                                <h2>{{ $service->features_title ?: 'Service Included' }}</h2>
+                                <ul>
+                                    @foreach($service->items as $item)
+                                        <li><strong>{{ $item->title }}</strong>@if($item->description): {{ $item->description }}@endif</li>
+                                    @endforeach
+                                </ul>
+                            @endif
+
+                            @if($service->pricings->isNotEmpty())
+                                <h2>{{ $service->pricing_title ?: 'Rates & Pricing' }}</h2>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                        @foreach($service->pricings as $price)
+                                            <tr><td>{{ $price->scope_name }}</td><td>{{ $price->estimated_rate }}</td></tr>
+                                        @endforeach
+                                    </table>
+                                </div>
+                            @endif
+
+                            @if($service->gallery->isNotEmpty())
+                                <h2>{{ $service->gallery_title ?: 'Our Work' }}</h2>
+                                <div class="row g-4">
+                                    @foreach($service->gallery as $photo)
+                                        <div class="col-md-6">
+                                            <figure class="image-anime"><img src="{{ asset($photo->image_path) }}" alt="{{ $photo->caption }}"></figure>
+                                            @if($photo->caption)<p>{{ $photo->caption }}</p>@endif
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @endif
+
+                            @if($service->cta_title)
+                                <h2>{{ $service->cta_title }}</h2>
+                                <p>{{ $service->cta_subtitle }}</p>
+                                <a href="{{ route('contact') }}" class="btn-default">Contact Us</a>
+                            @endif
                         </div>
-                        <!-- Service Entry End -->
 
-                        <!-- Page Single FAQs Start -->
-                        <div class="page-single-faqs">
-                            <!-- Section Title Start -->
-                            <div class="section-title">
-                                <h2 class="text-anime-style-3" data-cursor="-opaque">Frequently Asked Questions</h2>
-                                <p class="wow fadeInUp">Our Frequently Asked Questions section provides quick answers to the most common queries about our services, process, and experience. Explore these insights to better understand how we work and what you can expect when partnering with us.</p>
+                        @if(!empty($service->faqs))
+                            <div class="page-single-faqs">
+                                <div class="section-title">
+                                    <h2 class="text-anime-style-3" data-cursor="-opaque">{{ $service->faq_title ?: 'Frequently Asked Questions' }}</h2>
+                                </div>
+                                <div class="faq-accordion" id="faqaccordion">
+                                    @foreach($service->faqs as $i => $faq)
+                                        <div class="accordion-item wow fadeInUp">
+                                            <h2 class="accordion-header" id="heading{{ $i }}">
+                                                <button class="accordion-button {{ $loop->first ? '' : 'collapsed' }}" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ $i }}" aria-expanded="{{ $loop->first ? 'true' : 'false' }}" aria-controls="collapse{{ $i }}">{{ $faq['question'] }}</button>
+                                            </h2>
+                                            <div id="collapse{{ $i }}" class="accordion-collapse collapse {{ $loop->first ? 'show' : '' }}" aria-labelledby="heading{{ $i }}" data-bs-parent="#faqaccordion">
+                                                <div class="accordion-body"><p>{{ $faq['answer'] }}</p></div>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                </div>
                             </div>
-                            <!-- Section Title End -->
-
-                            <!-- FAQ Accordion Start -->
-                            <div class="faq-accordion" id="faqaccordion">
-                                <!-- FAQ Item Start -->
-                                <div class="accordion-item wow fadeInUp">
-                                    <h2 class="accordion-header" id="heading1">
-                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">
-                                            Q1. Can you work with my existing furniture or layout?
-                                        </button>
-                                    </h2>
-                                    <div id="collapse1" class="accordion-collapse collapse show" role="region" aria-labelledby="heading1" data-bs-parent="#faqaccordion">
-                                        <div class="accordion-body">
-                                            <p>Absolutely. We can incorporate your existing furniture, décor, and layout preferences into the new design to maintain continuity and budget efficiency.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- FAQ Item End -->
-
-                                <!-- FAQ Item Start -->
-                                <div class="accordion-item wow fadeInUp" data-wow-delay="0.2s">
-                                    <h2 class="accordion-header" id="heading2">
-                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
-                                            Q2. What is the estimated cost for a design project?
-                                        </button>
-                                    </h2>
-                                    <div id="collapse2" class="accordion-collapse collapse" role="region" aria-labelledby="heading2" data-bs-parent="#faqaccordion">
-                                        <div class="accordion-body">
-                                            <p>Absolutely. We can incorporate your existing furniture, décor, and layout preferences into the new design to maintain continuity and budget efficiency.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- FAQ Item End -->
-
-                                <!-- FAQ Item Start -->
-                                <div class="accordion-item wow fadeInUp" data-wow-delay="0.4s">
-                                    <h2 class="accordion-header" id="heading3">
-                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">
-                                            Q3. Do you offer both residential and commercial design services?
-                                        </button>
-                                    </h2>
-                                    <div id="collapse3" class="accordion-collapse collapse" role="region" aria-labelledby="heading3" data-bs-parent="#faqaccordion">
-                                        <div class="accordion-body">
-                                            <p>Absolutely. We can incorporate your existing furniture, décor, and layout preferences into the new design to maintain continuity and budget efficiency.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- FAQ Item End -->
-
-                                <!-- FAQ Item Start -->
-                                <div class="accordion-item wow fadeInUp" data-wow-delay="0.6s">
-                                    <h2 class="accordion-header" id="heading4">
-                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4" aria-expanded="false" aria-controls="collapse4">
-                                            Q4. Will I be involved in selecting materials and finishes?
-                                        </button>
-                                    </h2>
-                                    <div id="collapse4" class="accordion-collapse collapse" role="region" aria-labelledby="heading4" data-bs-parent="#faqaccordion">
-                                        <div class="accordion-body">
-                                            <p>Absolutely. We can incorporate your existing furniture, décor, and layout preferences into the new design to maintain continuity and budget efficiency.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- FAQ Item End -->
-
-                                <!-- FAQ Item Start -->
-                                <div class="accordion-item wow fadeInUp" data-wow-delay="0.8s">
-                                    <h2 class="accordion-header" id="heading5">
-                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5" aria-expanded="false" aria-controls="collapse5">
-                                            Q5. Can you handle end-to-end execution along with design?
-                                        </button>
-                                    </h2>
-                                    <div id="collapse5" class="accordion-collapse collapse" role="region" aria-labelledby="heading5" data-bs-parent="#faqaccordion">
-                                        <div class="accordion-body">
-                                            <p>Absolutely. We can incorporate your existing furniture, décor, and layout preferences into the new design to maintain continuity and budget efficiency.</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- FAQ Item End -->
-                            </div>
-                            <!-- FAQ Accordion End -->
-                        </div>
+                        @endif
                         <!-- Page Single FAQs End -->
                     </div>
                     <!-- Service Single Content End -->

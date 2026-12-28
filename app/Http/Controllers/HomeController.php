@@ -32,10 +32,11 @@ class HomeController extends Controller
         $faqs = Faq::where('is_show_home',0)->get();
         $aboutSetting = AboutSetting::first();
         $testimonials = Testimonial::where('status',1)->get();
-        return view('frontEnd.services.index',compact('services','faqs','aboutSetting','testimonials'));
+        $page = \App\Models\ServicePageSetting::content();
+        return view('frontEnd.services.index',compact('page','services','faqs','aboutSetting','testimonials'));
     }
     public function serviceDetails($slug){
-        $service = Service::where('slug',$slug)->with('seo','pricings','gallery')->first();
+        $service = Service::where('slug',$slug)->where('status',1)->with('seo','items','pricings','gallery')->firstOrFail();
         $seo = $service->seo;
         $services = Service::where('status',1)->latest()->whereNull('parent_id')->get()->take(15);
         return view('frontEnd.services.details',compact('service','seo','services'));
@@ -112,6 +113,16 @@ class HomeController extends Controller
     public function projectGallery(){
         $galleries = Gallery::where('status',1)->get();
         return view('frontEnd.gallery.index',compact('galleries'));
+    }
+    public function team(){
+        $services = Service::where('status',1)->get();
+        $teams = \App\Models\Team::visible()->get();
+        return view('frontEnd.team.index',compact('services','teams'));
+    }
+    public function teamDetails($slug){
+        $services = Service::where('status',1)->get();
+        $team = \App\Models\Team::visible()->where('slug',$slug)->firstOrFail();
+        return view('frontEnd.team.details',compact('services','team'));
     }
     public function contact(){
         $services = Service::where('status',1)->get();

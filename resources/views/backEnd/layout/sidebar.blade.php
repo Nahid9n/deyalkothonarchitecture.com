@@ -40,6 +40,12 @@
             @endcan
             @can('service.list')
                 <li class="nav-item">
+                    <a class="nav-link" href="{{route('admin.service.page')}}">
+                        <span class="nav-icon"><i class="ri-pages-fill"></i></span>
+                        <span class="nav-text">Services Page</span>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link" href="{{route('admin.services.index')}}">
                         <span class="nav-icon"><i class="ri-service-fill"></i></span>
                         <span class="nav-text">Services</span>
@@ -51,6 +57,14 @@
                     <a class="nav-link" href="{{route('admin.gallery.index')}}">
                         <span class="nav-icon"><i class="ri-gallery-fill"></i></span>
                         <span class="nav-text">Gallery</span>
+                    </a>
+                </li>
+            @endcan
+            @can('team.list')
+                <li class="nav-item">
+                    <a class="nav-link" href="{{route('admin.team.index')}}">
+                        <span class="nav-icon"><i class="ri-group-fill"></i></span>
+                        <span class="nav-text">Team</span>
                     </a>
                 </li>
             @endcan

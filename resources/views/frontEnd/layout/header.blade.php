@@ -66,7 +66,7 @@
                             </li>
                             <li class="nav-item"><a class="nav-link" href="{{route('project.gallery')}}">Project Gallery</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{route('articles')}}">Clients</a></li>
-                            <li class="nav-item"><a class="nav-link" href="{{route('articles')}}">Teams</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{route('team')}}">Teams</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{route('contact')}}">Contact Us</a></li>
                         </ul>
                     </div>

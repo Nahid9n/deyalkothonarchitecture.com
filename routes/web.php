@@ -19,6 +19,8 @@ Route::get('/cc', function () {
 
 
 Route::get('/', [\App\Http\Controllers\HomeController::class,'index'])->name('home');
+Route::get('/team', [\App\Http\Controllers\HomeController::class,'team'])->name('team');
+Route::get('/team/{slug}', [\App\Http\Controllers\HomeController::class,'teamDetails'])->name('team.details');
 Route::get('/contact-us', [\App\Http\Controllers\HomeController::class,'contact'])->name('contact');
 Route::get('/about-us', [\App\Http\Controllers\HomeController::class,'about'])->name('about');
 Route::get('/service', [\App\Http\Controllers\HomeController::class,'services'])->name('services');
@@ -82,6 +84,19 @@ Route::prefix('admin')->group(function () {
             Route::put('/testimonial-update/{id}', 'update')->name('admin.testimonial.update');
             Route::delete('/testimonial-delete/{id}', 'destroy')->name('admin.testimonial.delete');
             Route::get('/testimonial-status/{id}/{status}', 'statusUpdate')->name('admin.testimonial.status.update');
+        });
+
+        Route::get('/services-page', [Admin\ServicePageController::class, 'edit'])->middleware('can:service.list')->name('admin.service.page');
+        Route::put('/services-page', [Admin\ServicePageController::class, 'update'])->middleware('can:service.list')->name('admin.service.page.update');
+
+        Route::controller(Admin\TeamController::class)->group(function () {
+            Route::get('/teams', 'index')->name('admin.team.index');
+            Route::get('/team/create', 'create')->name('admin.team.create');
+            Route::post('/team/store', 'store')->name('admin.team.store');
+            Route::get('/team/edit/{id}', 'edit')->name('admin.team.edit');
+            Route::put('/team/update/{id}', 'update')->name('admin.team.update');
+            Route::patch('/team/status/{id}', 'status')->name('admin.team.status');
+            Route::delete('/team/delete/{id}', 'destroy')->name('admin.team.delete');
         });
 
         Route::controller(\App\Http\Controllers\Admin\SliderController::class)->group(function () {

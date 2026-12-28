@@ -50,8 +50,8 @@
                 <div class="col-xl-7">
                     <!-- Section Title Start -->
                     <div class="section-title">
-                        <h3 class="wow fadeInUp">Our Features</h3>
-                        <h2 class="text-anime-style-3" data-cursor="-opaque">Creating Functional, Stylish, & Timeless Spaces</h2>
+                        <h3 class="wow fadeInUp">{{ $page['features_label'] }}</h3>
+                        <h2 class="text-anime-style-3" data-cursor="-opaque">{{ $page['features_title'] }}</h2>
                     </div>
                     <!-- Section Title End -->
                 </div>
@@ -61,15 +61,15 @@
                     <div class="feature-counter-list wow fadeInUp" data-wow-delay="0.2s">
                         <!-- Feature Counter Item Start -->
                         <div class="feature-counter-item">
-                            <h2><span class="counter">100</span>+</h2>
-                            <h3>Commercial & Corporate Spaces Designed</h3>
+                            <h2><span class="counter">{{ $page['counter_1_number'] }}</span>+</h2>
+                            <h3>{{ $page['counter_1_text'] }}</h3>
                         </div>
                         <!-- Feature Counter Item End -->
 
                         <!-- Feature Counter Item Start -->
                         <div class="feature-counter-item">
-                            <h2><span class="counter">120</span>+</h2>
-                            <h3>Happy Clients Across industries</h3>
+                            <h2><span class="counter">{{ $page['counter_2_number'] }}</span>+</h2>
+                            <h3>{{ $page['counter_2_text'] }}</h3>
                         </div>
                         <!-- Feature Counter Item End -->
                     </div>
@@ -84,14 +84,14 @@
                         <!-- Feature Image Start -->
                         <div class="feature-image">
                             <figure>
-                                <img src="{{ asset('/Frontend') }}/images/our-features-image.jpg" alt="">
+                                <img src="{{ asset($page['image']) }}" alt="">
                             </figure>
                         </div>
                         <!-- Feature Image End -->
 
                         <!-- Watch Our Video Circle Start -->
                         <div class="watch-our-video-circle">
-                            <a href="https://www.youtube.com/watch?v=Y-x0efG1seA" class="popup-video" data-cursor-text="Play">
+                            <a href="{{ $page['video_url'] }}" class="popup-video" data-cursor-text="Play">
                                 <img src="{{ asset('/Frontend') }}/images/watch-our-video-circle.svg" alt="">
                             </a>
                         </div>
@@ -112,17 +112,15 @@
                                 </div>
 
                                 <div class="feature-item-content">
-                                    <h3>Cutting Edge Technology</h3>
-                                    <p>Utilizing the latest software for 3D model, virtual walkthroughs.</p>
+                                    <h3>{{ $page['feature_1_title'] }}</h3>
+                                    <p>{{ $page['feature_1_text'] }}</p>
                                 </div>
                             </div>
                             <!-- Feature Item Header End -->
 
                             <!-- Feature Item Body Start -->
                             <div class="feature-item-body">
-                                <ul>
-                                    <li>3D model for precise planning</li>
-                                </ul>
+                                <ul>@foreach(\App\Models\ServicePageSetting::lines($page['feature_1_points']) as $line)<li>{{ $line }}</li>@endforeach</ul>
                             </div>
                             <!-- Feature Item Body End -->
                         </div>
@@ -137,17 +135,15 @@
                                 </div>
 
                                 <div class="feature-item-content">
-                                    <h3>Timely Project Delivery</h3>
-                                    <p>Our project management ensures that all timelines are met.</p>
+                                    <h3>{{ $page['feature_2_title'] }}</h3>
+                                    <p>{{ $page['feature_2_text'] }}</p>
                                 </div>
                             </div>
                             <!-- Feature Item Header End -->
 
                             <!-- Feature Item Body Start -->
                             <div class="feature-item-body">
-                                <ul>
-                                    <li>Premium 3D visuals and mood</li>
-                                </ul>
+                                <ul>@foreach(\App\Models\ServicePageSetting::lines($page['feature_2_points']) as $line)<li>{{ $line }}</li>@endforeach</ul>
                             </div>
                             <!-- Feature Item Body End -->
                         </div>
@@ -161,12 +157,7 @@
                     <div class="our-feature-footer wow fadeInUp" data-wow-delay="0.4s">
                         <!-- Our Feature Footer List Start -->
                         <div class="our-feature-footer-list">
-                            <ul>
-                                <li>Modern Architecture</li>
-                                <li>Innovative Solutions</li>
-                                <li>Sustainable Architecture</li>
-                                <li>Commercial Architecture</li>
-                            </ul>
+                            <ul>@foreach(\App\Models\ServicePageSetting::lines($page['footer_list']) as $line)<li>{{ $line }}</li>@endforeach</ul>
                         </div>
                         <!-- Our Feature Footer List End -->
 
@@ -184,7 +175,7 @@
                                 </div>
                             </div>
                             <!-- Satisfy Client Images End -->
-                            <p>Let's make something great work together. <a href="contact.html">Get Free Quote</a></p>
+                            <p>{{ $page['footer_text'] }} <a href="{{ route('contact') }}">Get Free Quote</a></p>
                         </div>
                         <!-- Section Footer Text End -->
                     </div>
@@ -195,7 +186,7 @@
     </div>
     <!-- Our Features Section End -->
 
-    <!-- How It Works Section Start-->
+    <!-- {{ $page['works_label'] }} Section Start-->
     <div class="how-it-works">
         <div class="container">
             <div class="row section-row align-items-center">
@@ -203,7 +194,7 @@
                     <!-- Section Title Start -->
                     <div class="section-title">
                         <h3 class="wow fadeInUp">How It Works</h3>
-                        <h2 class="text-anime-style-3" data-cursor="-opaque">Transforming Your Ideas Into Stunning Spaces</h2>
+                        <h2 class="text-anime-style-3" data-cursor="-opaque">{{ $page['works_title'] }}</h2>
                     </div>
                     <!-- Section Title End -->
                 </div>
@@ -213,13 +204,13 @@
                     <div class="section-content-btn">
                         <!-- Section Title Content Start -->
                         <div class="section-title-content wow fadeInUp" data-wow-delay="0.2s">
-                            <p>From initial consultation to final execution, our structured design process ensures every project is handled with creativity, precision, and attention to detail.</p>
+                            <p>{{ $page['works_text'] }}</p>
                         </div>
                         <!-- Section Title Content End -->
 
                         <!-- Section Button Start -->
                         <div class="section-btn wow fadeInUp" data-wow-delay="0.4s">
-                            <a href="contact.html" class="btn-default">Contact Us</a>
+                            <a href="{{ route('contact') }}" class="btn-default">Contact Us</a>
                         </div>
                         <!-- Section Button End -->
                     </div>
@@ -236,12 +227,9 @@
                         </div>
                         <div class="how-works-item-body">
                             <div class="how-works-item-content">
-                                <h3>Consultation</h3>
-                                <p>We begin by understanding your life style, preferences, & goals.</p>
-                                <ul>
-                                    <li>Capturing Your Unique Vision</li>
-                                    <li>Assessing Space</li>
-                                </ul>
+                                <h3>{{ $page['step_1_title'] }}</h3>
+                                <p>{{ $page['step_1_text'] }}</p>
+                                <ul>@foreach(\App\Models\ServicePageSetting::lines($page['step_1_points']) as $line)<li>{{ $line }}</li>@endforeach</ul>
                             </div>
                             <div class="how-works-item-no">
                                 <h2>01</h2>
@@ -259,12 +247,9 @@
                         </div>
                         <div class="how-works-item-body">
                             <div class="how-works-item-content">
-                                <h3>Concept Development</h3>
-                                <p>Our team creates mood boards, layout sketches, etc.</p>
-                                <ul>
-                                    <li>Visualizing the Final Space in 3D</li>
-                                    <li>Integrating Functionality</li>
-                                </ul>
+                                <h3>{{ $page['step_2_title'] }}</h3>
+                                <p>{{ $page['step_2_text'] }}</p>
+                                <ul>@foreach(\App\Models\ServicePageSetting::lines($page['step_2_points']) as $line)<li>{{ $line }}</li>@endforeach</ul>
                             </div>
                             <div class="how-works-item-no">
                                 <h2>02</h2>
@@ -282,12 +267,9 @@
                         </div>
                         <div class="how-works-item-body">
                             <div class="how-works-item-content">
-                                <h3>Design Execution</h3>
-                                <p>From material selection to furniture, lighting, and décor.</p>
-                                <ul>
-                                    <li>Ensuring Functional Excellence</li>
-                                    <li>Managing Timelines</li>
-                                </ul>
+                                <h3>{{ $page['step_3_title'] }}</h3>
+                                <p>{{ $page['step_3_text'] }}</p>
+                                <ul>@foreach(\App\Models\ServicePageSetting::lines($page['step_3_points']) as $line)<li>{{ $line }}</li>@endforeach</ul>
                             </div>
                             <div class="how-works-item-no">
                                 <h2>03</h2>
@@ -305,12 +287,9 @@
                         </div>
                         <div class="how-works-item-body">
                             <div class="how-works-item-content">
-                                <h3>Final Reveal</h3>
-                                <p>We conduct a final walkthrough to ensure everything meets.</p>
-                                <ul>
-                                    <li>Client Walkthrough & Feedback</li>
-                                    <li>Presenting the Space</li>
-                                </ul>
+                                <h3>{{ $page['step_4_title'] }}</h3>
+                                <p>{{ $page['step_4_text'] }}</p>
+                                <ul>@foreach(\App\Models\ServicePageSetting::lines($page['step_4_points']) as $line)<li>{{ $line }}</li>@endforeach</ul>
                             </div>
                             <div class="how-works-item-no">
                                 <h2>04</h2>
@@ -335,7 +314,7 @@
                             </div>
                         </div>
                         <!-- Satisfy Client Images End -->
-                        <p>Let's make something great work together. <a href="contact.html">Get Free Quote</a></p>
+                        <p>{{ $page['footer_text'] }} <a href="{{ route('contact') }}">Get Free Quote</a></p>
                     </div>
                     <!-- Section Footer Text End -->
                 </div>
