@@ -54,20 +54,42 @@
     <link rel="stylesheet" href="{{asset('/Frontend/')}}/css/mousecursor.css">
     <!-- Main Custom Css -->
     <link href="{{asset('/Frontend/')}}/css/custom.css" rel="stylesheet" media="screen">
+    <link href="{{ asset('Frontend/css/brand.css') }}?v=3" rel="stylesheet">
+    <style>
+        /* Eng | বাংলা language switch */
+        .topbar-right { display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
+        .lang-switch { align-items: center; gap: 6px; line-height: 1; white-space: nowrap; }
+        .lang-switch button { background: transparent; border: 0; border-radius: 6px; padding: 6px 9px; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+        .lang-switch button.active { background: rgba(255, 255, 255, .22); }
+        .lang-switch span { color: #fff; opacity: .5; }
+        .topbar-right ul { margin: 0; }
+        .topbar-right ul li a i { margin: 0 !important; font-size: 16px; }
+        @media (max-width: 767px) {
+            .topbar-right { justify-content: center; flex-wrap: nowrap; gap: 14px; }
+            .lang-switch button { padding: 5px 8px; font-size: 13px; }
+        }
+
+        /* Google-এর নিজস্ব widget ও উপরের banner লুকানো */
+        #google_translate_element { position: absolute; left: -9999px; top: 0; }
+        .goog-te-banner-frame, iframe.skiptranslate, .VIpgJd-ZVi9od-ORHb-OEVmcd, #goog-gt-tt { display: none !important; }
+        body { top: 0 !important; }
+    </style>
     @yield('css')
     @stack('css')
 </head>
 <body>
-{{--<!-- Preloader Start -->
+<!-- Preloader Start -->
 <div class="preloader">
     <div class="loading-container">
         <div class="loading"></div>
-        <div id="loading-icon"><img src="images/loader.svg" alt=""></div>
+        <div id="loading-icon"><img src="{{ asset($web_setting->favicon_logo) }}" alt=""></div>
     </div>
 </div>
-<!-- Preloader End -->--}}
+<!-- Preloader End -->
 
 @include('frontEnd.layout.header')
+
+<div id="google_translate_element"></div>
 
 <div>
     @yield('body')
@@ -83,12 +105,12 @@
         <a href="{{$web_setting->messenger}}" target="_blank" class="floating-btn sub-btn text-white" style="background-color: #006aff;" title="Messenger">
             <i class="fa-brands fa-facebook-messenger"></i>
         </a>
-        <a href="{{$web_setting->whatsapp}}" target="_blank" class="floating-btn sub-btn text-white" style="background-color: #25d366;" title="WhatsApp">
+        <a href="https://wa.me/{{$web_setting->whatsapp}}" target="_blank" class="floating-btn sub-btn text-white" style="background-color: #25d366;" title="WhatsApp">
             <i class="fa-brands fa-whatsapp"></i>
         </a>
     </div>
 
-    <div class="floating-btn main-btn" id="fab-trigger" style="background: linear-gradient(135deg, #0f4c81, #00aeef);">
+    <div class="floating-btn main-btn" id="fab-trigger" style="background: #ee5b24;">
         <i class="fa-solid fa-comments main-icon"></i>
         <i class="fa-solid fa-xmark close-icon d-none"></i>
     </div>
@@ -202,11 +224,115 @@
 <script src="{{asset('/Frontend/')}}/js/jquery.mb.YTPlayer.min.js"></script>
 <!-- Wow js file -->
 <script src="{{asset('/Frontend/')}}/js/wow.min.js"></script>
+<!-- Split-letter animation breaks translation: keep the original HTML, and skip the animation when translated -->
+<script>
+    window.animatedTexts = Array.from(document.querySelectorAll('[class*="text-anime-style"]')).map(function (el) {
+        return { el: el, html: el.innerHTML };
+    });
+    if (/googtrans=\/en\/bn/.test(document.cookie)) {
+        window.animatedTexts.forEach(function (item) {
+            item.el.className = item.el.className.replace(/text-anime-style-\d/g, '');
+        });
+    }
+</script>
 <!-- Main Custom js file -->
 <script src="{{asset('/Frontend/')}}/js/function.js"></script>
 <!-- Before </body> -->
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+<script>
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            includedLanguages: 'en,bn',
+            autoDisplay: false
+        }, 'google_translate_element');
+    }
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script>
+<script>
+    (function () {
+        var current = /googtrans=\/en\/bn/.test(document.cookie) ? 'bn' : 'en';
+        var timer = null;
+        var buttons = document.querySelectorAll('.lang-switch button');
+
+        function markActive() {
+            buttons.forEach(function (btn) {
+                btn.classList.toggle('active', btn.dataset.lang === current);
+            });
+        }
+
+        function setCookie(lang) {
+            var parts = location.hostname.split('.');
+            var domains = [''];
+            for (var i = 0; i < parts.length - 1; i++) {
+                domains.push(';domain=.' + parts.slice(i).join('.'));
+            }
+            domains.forEach(function (domain) {
+                document.cookie = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + domain;
+            });
+            if (lang === 'bn') {
+                document.cookie = 'googtrans=/en/bn;path=/';
+            }
+        }
+
+        // reload ছাড়া কাজ না হলে শেষ উপায়
+        function reloadWith(lang) {
+            setCookie(lang);
+            location.reload();
+        }
+
+        function toBangla() {
+            // অক্ষরে অক্ষরে ভাঙা heading গুলো আগে জোড়া লাগানো, নাহলে অনুবাদ ভেঙে যায়
+            (window.animatedTexts || []).forEach(function (item) {
+                item.el.innerHTML = item.html;
+            });
+
+            var tries = 0;
+            timer = setInterval(function () {
+                var combo = document.querySelector('.goog-te-combo');
+                if (combo && combo.options.length > 1) {
+                    clearInterval(timer);
+                    combo.value = 'bn';
+                    combo.dispatchEvent(new Event('change'));
+                    timer = setTimeout(function () {
+                        if (!/translated-/.test(document.documentElement.className)) reloadWith('bn');
+                    }, 4000);
+                } else if (++tries > 30) {
+                    clearInterval(timer);
+                    reloadWith('bn');
+                }
+            }, 100);
+        }
+
+        function toEnglish() {
+            // Google-এর লুকানো banner-এর "Show original" button চাপা
+            var restore = null;
+            document.querySelectorAll('iframe.skiptranslate, .goog-te-banner-frame').forEach(function (frame) {
+                if (!restore && frame.contentDocument) {
+                    restore = frame.contentDocument.querySelector('[id$=".restore"]');
+                }
+            });
+            if (!restore) return reloadWith('en');
+            restore.click();
+            setCookie('en');
+        }
+
+        buttons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                if (btn.dataset.lang === current) return;
+                clearInterval(timer);
+                clearTimeout(timer);
+                current = btn.dataset.lang;
+                markActive();
+                setCookie(current);
+                if (current === 'bn') toBangla(); else toEnglish();
+            });
+        });
+
+        markActive();
+    })();
+</script>
 @yield('js')
 @stack('js')
 <script>

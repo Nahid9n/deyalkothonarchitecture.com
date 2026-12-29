@@ -15,7 +15,7 @@
         .article-content h2 {
             font-size: 1.8rem;
             font-weight: 700;
-            color: #0f4c81;
+            color: #134679;
             margin-top: 2.5rem;
             margin-bottom: 1rem;
         }
@@ -37,12 +37,12 @@
             align-items: center;
             justify-content: center;
             border-radius: 50%;
-            background: #f4f8fb;
+            background: #f3f6fa;
             color: #555;
             transition: all 0.3s ease;
         }
         .share-btn:hover {
-            background: #0f4c81;
+            background: #134679;
             color: #fff;
             transform: translateY(-3px);
         }
@@ -54,7 +54,7 @@
         }
     </style>
 
-    <section class="py-4 bg-soft" style="background: #f4f8fb;">
+    <section class="py-4 bg-soft" style="background: #f3f6fa;">
         <div class="container">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb mb-2 small">
@@ -77,13 +77,13 @@
                     <article>
                         {{-- ৩. ডাইনামিক ক্যাটাগরি ব্যাজ --}}
                         @if($article->category)
-                            <span class="badge bg-soft-brand px-3 py-2 rounded-pill fw-bold text-uppercase mb-3" style="background: rgba(15, 76, 129, 0.1); color: #0f4c81; font-size: 11px;">
+                            <span class="badge bg-soft-brand px-3 py-2 rounded-pill fw-bold text-uppercase mb-3" style="background: rgba(19,70,121, 0.1); color: #134679; font-size: 11px;">
                                 {{ $article->category->name }}
                             </span>
                         @endif
 
                         {{-- ৪. ডাইনামিক মেইন টাইটেল --}}
-                        <h1 class="display-5 fw-bold mb-4" style="color: #0f4c81; line-height: 1.3;">{{ $article->title }}</h1>
+                        <h1 class="display-5 fw-bold mb-4" style="color: #134679; line-height: 1.3;">{{ $article->title }}</h1>
 
                         <div class="d-flex align-items-center gap-3 mb-4 pb-4 border-bottom">
                             <img src="https://ui-avatars.com/api/?name=Admin&background=0f4c81&color=fff" class="rounded-circle" alt="Admin" style="width: 45px; height: 45px;">
@@ -129,7 +129,7 @@
                     <div class="sticky-sidebar">
 
                         <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white position-relative">
-                            <h5 class="fw-bold mb-3" style="color: #0f4c81;">Search Articles</h5>
+                            <h5 class="fw-bold mb-3" style="color: #134679;">Search Articles</h5>
                             <form action="#" method="GET" autocomplete="off">
                                 <div class="input-group">
                                     <input type="text" id="article-search" name="search" class="form-control border-light bg-light rounded-start-pill px-3" placeholder="Type keywords...">
@@ -146,7 +146,7 @@
                         </div>
 
                         <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 bg-white">
-                            <h5 class="fw-bold mb-3" style="color: #0f4c81;">Trending Articles</h5>
+                            <h5 class="fw-bold mb-3" style="color: #134679;">Trending Articles</h5>
                             <div class="d-flex flex-column gap-3">
 
                                 {{-- ৯. রিলেটেড বা ট্রেন্ডিং পোস্ট লুপ (কন্ট্রোলার থেকে $trending_articles পাস করতে হবে) --}}
@@ -167,7 +167,7 @@
                             </div>
                         </div>
 
-                        <div class="card border-0 text-white rounded-4 p-4 text-center" style="background: linear-gradient(135deg, #0f4c81, #00aeef);">
+                        <div class="card border-0 text-white rounded-4 p-4 text-center" style="background: linear-gradient(135deg, #134679, #0c2d50);">
                             <i class="fa-regular fa-envelope-open display-6 mb-3"></i>
                             <h5 class="fw-bold mb-2">Subscribe to Newsletters</h5>
                             <p class="small mb-3" style="opacity: 0.9;">Get the latest wellness advice and filtration guides delivered straight to your inbox.</p>

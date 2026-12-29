@@ -155,7 +155,7 @@
     <style>
         .bg-light-hover:hover {
             background-color: #f8f9fa !important;
-            color: #0f4c81 !important;
+            color: #134679 !important;
             padding-left: 20px;
             transition: all 0.2s ease-in-out;
         }
@@ -163,13 +163,13 @@
             transition: all 0.2s ease-in-out;
         }
         .bg-brand {
-            background-color: #0f4c81 !important;
+            background-color: #134679 !important;
         }
         .text-brand {
-            color: #0f4c81 !important;
+            color: #134679 !important;
         }
         .btn-brand {
-            background-color: #0f4c81;
+            background-color: #134679;
             color: white;
         }
         /* Rich Text styling wrapper rules */
@@ -196,7 +196,7 @@
             /* 2. Headings Custom Accents (H1 to H6) */
             .entry-content h1, .entry-content h2, .entry-content h3,
             .entry-content h4, .entry-content h5, .entry-content h6 {
-                color: #0f4c81 !important; /* Brand theme dark blue */
+                color: #134679 !important; /* Brand theme dark blue */
                 font-weight: 700;
                 margin-top: 2rem;
                 margin-bottom: 1rem;
@@ -226,7 +226,7 @@
                 position: absolute;
                 left: 0;
                 top: 2px;
-                color: #00aeef; /* Light blue secondary accent color */
+                color: #c2440f; /* Light blue secondary accent color */
                 font-size: 13px;
             }
 
@@ -242,7 +242,7 @@
                 font-weight: 500;
             }
             .entry-content ol li::marker {
-                color: #0f4c81; /* Bold numbers utilizing main brand asset color */
+                color: #134679; /* Bold numbers utilizing main brand asset color */
                 font-weight: 700;
             }
 
@@ -259,14 +259,14 @@
 
             /* 6. Strong/Bold Text emphasis element style */
             .entry-content strong {
-                color: #0f4c81;
+                color: #134679;
                 font-weight: 700;
             }
 
             /* 7. Blockquotes (যদি এডমিন প্যানেলে সাইটেশনের কোনো উক্তি থাকে) */
             .entry-content blockquote {
                 background-color: #f8fafc;
-                border-left: 4px solid #0f4c81;
+                border-left: 4px solid #134679;
                 padding: 1rem 1.5rem;
                 margin: 1.5rem 0;
                 font-style: italic;

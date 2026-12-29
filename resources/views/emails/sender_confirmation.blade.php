@@ -35,7 +35,7 @@
                     {{ $messageData->get_service->name ?? '' }}
                 </li>
                 <li><strong>Frequency:</strong> {{ $messageData->frequency ?? 'N/A' }}</li>
-                <li><strong>Service Address:</strong> {{ $messageData->street_address }}{{ $messageData->apartment ? ', '.$messageData->apartment : '' }} (Zip: {{ $messageData->zip_code }})</li>
+                <li><strong>Service Address:</strong> {{ $messageData->street_address }}{{ $messageData->apartment ? ', '.$messageData->apartment : '' }} {{ $messageData->zip_code ? '(Zip: '.$messageData->zip_code.')' : '' }}</li>
                 <li><strong>Phone:</strong> {{ $messageData->phone }}</li>
             </ul>
 

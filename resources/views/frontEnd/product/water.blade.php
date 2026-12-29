@@ -76,7 +76,7 @@
 
     <section>
         <div class="container">
-            <div class="glass p-5 text-center reveal" style="background:linear-gradient(135deg,rgba(15,76,129,.92),rgba(0,174,239,.85));color:#fff">
+            <div class="glass p-5 text-center reveal" style="background:linear-gradient(135deg,rgba(19,70,121,.92),rgba(12,45,80,.95));color:#fff">
                 <h2 class="section-title mb-3" style="color:#fff">Bring the AquaNova Water Filter home</h2>
                 <p class="lead mb-4" style="opacity:.95">Our team will help you choose the perfect configuration and answer every question.</p>
                 <a href="{{route('contact')}}" class="btn btn-light rounded-pill px-4 fw-semibold">Contact Sales <i class="fa-solid fa-arrow-right ms-2"></i></a>

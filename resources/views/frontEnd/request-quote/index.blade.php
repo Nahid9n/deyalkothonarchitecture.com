@@ -5,7 +5,7 @@
         <div class="container">
             <!-- Section Header -->
             <div class="text-center mb-5 mt-3 reveal">
-                <h1 class="fw-bold" style="color: #1a2b4c;">Request A Quote</h1>
+                <h1 class="fw-bold" style="color: #134679;">Request A Quote</h1>
             </div>
 
             <div class="row justify-content-center">
@@ -17,13 +17,13 @@
                         <div class="d-flex align-items-center justify-content-center mb-5">
                             <div class="position-relative w-50 d-flex align-items-center justify-content-between">
                                 <div class="position-absolute top-50 start-0 translate-y-50 w-100 bg-light-subtle" style="height: 2px; border-bottom: 2px solid #e0e0e0; z-index: 1;"></div>
-                                <div class="rounded-circle d-flex align-items-center justify-content-center text-white shadow-sm" style="width: 24px; height: 24px; background-color: #1a2b4c; z-index: 2; font-size: 12px;"><i class="fa-solid fa-check"></i></div>
+                                <div class="rounded-circle d-flex align-items-center justify-content-center text-white shadow-sm" style="width: 24px; height: 24px; background-color: #134679; z-index: 2; font-size: 12px;"><i class="fa-solid fa-check"></i></div>
                                 <div class="rounded-circle bg-white border border-2 d-flex align-items-center justify-content-center shadow-sm" style="width: 24px; height: 24px; z-index: 2; border-color: #e0e0e0 !important;"></div>
                             </div>
                         </div>
 
                         <div class="text-center mb-4">
-                            <h3 class="fw-bold" style="color: #1a2b4c;">Let's get started!</h3>
+                            <h3 class="fw-bold" style="color: #134679;">Let's get started!</h3>
                             <small class="text-muted">* Indicates a required field</small>
                         </div>
 
@@ -119,13 +119,13 @@
 
                                         <!-- Form Buttons -->
                                         <div class="col-12 d-flex align-items-center gap-3 mt-4">
-                                            <button id="submitBtn" class="btn fw-bold px-4 py-2 text-white d-flex align-items-center" type="submit" style="background-color: #1a2b4c; border-radius: 6px;">
+                                            <button id="submitBtn" class="btn fw-bold px-4 py-2 text-white d-flex align-items-center" type="submit" style="background-color: #134679; border-radius: 6px;">
                                                 <span id="btnText">Submit and Continue <i class="fa-solid fa-chevron-right ms-2 fs-6"></i></span>
                                                 <span id="btnSpinner" class="d-none">
                                                     <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Sending...
                                                 </span>
                                             </button>
-                                            <a href="javascript:history.back()" class="text-decoration-none fw-semibold ps-2" style="color: #e62a5a;">Back</a>
+                                            <a href="javascript:history.back()" class="text-decoration-none fw-semibold ps-2" style="color: #c2440f;">Back</a>
                                             <span id="formMsg" class="text-success d-none ms-auto"><i class="fa-solid fa-circle-check me-1"></i> Sent!</span>
                                         </div>
                                     </div>
@@ -135,33 +135,33 @@
                             <!-- Right Side: Features / Highlights Points Box (from image) -->
                             <div class="col-lg-5 d-flex flex-column gap-3 justify-content-start pt-2">
                                 <!-- ১. Locally Owned and Operated -->
-                                <div class="d-flex align-items-center gap-3 p-3 rounded-3" style="background-color: #fff2f5; border-left: 5px solid #e62a5a;">
+                                <div class="d-flex align-items-center gap-3 p-3 rounded-3" style="background-color: #fef1ec; border-left: 5px solid #c2440f;">
                                     <!-- এখানে flex-shrink-0 ক্লাস যুক্ত করা হয়েছে -->
-                                    <span class="d-flex align-items-center justify-content-center text-white rounded-circle shadow-sm flex-shrink-0" style="width:28px; height:28px; background-color: #e62a5a;">
+                                    <span class="d-flex align-items-center justify-content-center text-white rounded-circle shadow-sm flex-shrink-0" style="width:28px; height:28px; background-color: #c2440f;">
             <i class="fa-solid fa-check fs-6"></i>
         </span>
                                     <span class="fw-bold text-dark-emphasis" style="font-size: 14px;">Locally Owned and Operated</span>
                                 </div>
 
                                 <!-- ২. Trained, Insured, and Background Checked Professionals -->
-                                <div class="d-flex align-items-center gap-3 p-3 rounded-3" style="background-color: #fff2f5; border-left: 5px solid #e62a5a;">
-        <span class="d-flex align-items-center justify-content-center text-white rounded-circle shadow-sm flex-shrink-0" style="width:28px; height:28px; background-color: #e62a5a;">
+                                <div class="d-flex align-items-center gap-3 p-3 rounded-3" style="background-color: #fef1ec; border-left: 5px solid #c2440f;">
+        <span class="d-flex align-items-center justify-content-center text-white rounded-circle shadow-sm flex-shrink-0" style="width:28px; height:28px; background-color: #c2440f;">
             <i class="fa-solid fa-check fs-6"></i>
         </span>
                                     <span class="fw-bold text-dark-emphasis" style="font-size: 14px;">Trained, Insured, and Background Checked Professionals</span>
                                 </div>
 
                                 <!-- ৩. Consistent, High-Quality Service -->
-                                <div class="d-flex align-items-center gap-3 p-3 rounded-3" style="background-color: #fff2f5; border-left: 5px solid #e62a5a;">
-        <span class="d-flex align-items-center justify-content-center text-white rounded-circle shadow-sm flex-shrink-0" style="width:28px; height:28px; background-color: #e62a5a;">
+                                <div class="d-flex align-items-center gap-3 p-3 rounded-3" style="background-color: #fef1ec; border-left: 5px solid #c2440f;">
+        <span class="d-flex align-items-center justify-content-center text-white rounded-circle shadow-sm flex-shrink-0" style="width:28px; height:28px; background-color: #c2440f;">
             <i class="fa-solid fa-check fs-6"></i>
         </span>
                                     <span class="fw-bold text-dark-emphasis" style="font-size: 14px;">Consistent, High-Quality Service</span>
                                 </div>
 
                                 <!-- ৪. Flexible and Hassle-Free -->
-                                <div class="d-flex align-items-center gap-3 p-3 rounded-3" style="background-color: #fff2f5; border-left: 5px solid #e62a5a;">
-        <span class="d-flex align-items-center justify-content-center text-white rounded-circle shadow-sm flex-shrink-0" style="width:28px; height:28px; background-color: #e62a5a;">
+                                <div class="d-flex align-items-center gap-3 p-3 rounded-3" style="background-color: #fef1ec; border-left: 5px solid #c2440f;">
+        <span class="d-flex align-items-center justify-content-center text-white rounded-circle shadow-sm flex-shrink-0" style="width:28px; height:28px; background-color: #c2440f;">
             <i class="fa-solid fa-check fs-6"></i>
         </span>
                                     <span class="fw-bold text-dark-emphasis" style="font-size: 14px;">Flexible and Hassle-Free</span>
@@ -221,7 +221,7 @@
                             title: 'Success!',
                             text: 'Thank you! Your quote request has been submitted successfully.',
                             showConfirmButton: true,
-                            confirmButtonColor: '#1a2b4c',
+                            confirmButtonColor: '#134679',
                             timer: 3000
                         });
                     },
@@ -235,7 +235,7 @@
                             icon: 'error',
                             title: 'Oops...',
                             text: 'Something went wrong! Please try again.',
-                            confirmButtonColor: '#e62a5a'
+                            confirmButtonColor: '#c2440f'
                         });
                     }
                 });

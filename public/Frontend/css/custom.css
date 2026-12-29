@@ -50,14 +50,14 @@
 /************************************/
 
 :root{
-	--primary-color				: #000000;
-	--secondary-color			: #FBF9F6;
-	--bg-color					: #F4F0E9;
-	--text-color				: #62605D;
-	--accent-color				: #615328;
-	--accent-secondary-color	: #BDAD7B;
+	--primary-color				: #0D3358;
+	--secondary-color			: #F6F8FB;
+	--bg-color					: #EDF2F8;
+	--text-color				: #4A5668;
+	--accent-color				: #C2440F;
+	--accent-secondary-color	: #EE5B24;
 	--white-color				: #FFFFFF;
-	--divider-color				: #00000014;
+	--divider-color				: #1346791F;
 	--dark-divider-color		: #FFFFFF1A;
 	--error-color				: rgb(230, 87, 87);
 	--default-font				: "DM Sans", sans-serif;
@@ -97,7 +97,7 @@ body{
 }
 
 ::selection{
-	color: var(--primary-color);
+	color: var(--white-color);
 	background-color: var(--accent-secondary-color);
 	filter: invert(1);
 }
@@ -7102,7 +7102,7 @@ header.main-header .header-sticky.active{
 
 .why-choose-image-box-1-metal{
 	width: calc(52% - 15px);
-	background: linear-gradient(180deg, var(--secondary-color) 0%, rgba(251, 249, 246, 0.00) 100%);
+	background: linear-gradient(180deg, var(--secondary-color) 0%, rgba(246, 248, 251, 0.00) 100%);
 	border-radius: 20px;
 }
 
@@ -9098,7 +9098,7 @@ header.main-header .header-sticky.active{
 	right: 0;
 	bottom: 0;
 	left: 0;
-	background: linear-gradient(180deg, rgba(22, 22, 24, 0.00) 38.93%, #161618 100%);
+	background: linear-gradient(180deg, rgba(10, 39, 67, 0.00) 38.93%, #0A2743 100%);
 	z-index: 1;
 }
 

@@ -114,7 +114,7 @@ class HomeController extends Controller
         return view('frontEnd.about-us.index',compact('about','testimonials','services','faqs','aboutSetting'));
     }
     public function projectGallery(){
-        $galleries = Gallery::where('status',1)->get();
+        $galleries = Gallery::where('status',1)->orderBy('serial')->latest('id')->get();
         return view('frontEnd.gallery.index',compact('galleries'));
     }
     public function team(){
@@ -144,33 +144,33 @@ class HomeController extends Controller
         // ১. নতুন ফিল্ডগুলোর ভ্যালিডেশন
         $validatedData = $request->validate([
             'first_name'     => 'required|string|max:120',
-            'last_name'      => 'required|string|max:120',
-            'email'          => 'required|email|max:255',
+            'last_name'      => 'nullable|string|max:120',
+            'email'          => 'nullable|email|max:255',
             'phone'          => 'required|string|max:20', // ছবিতে রিকোয়ার্ড ছিল
-            'zip_code'       => 'required|string|max:20',
-            'street_address' => 'required|string|max:255',
+            'zip_code'       => 'nullable|string|max:20',
+            'street_address' => 'nullable|string|max:255',
             'apartment'      => 'nullable|string|max:100',
-            'interest'       => 'required',
+            'interest'       => 'nullable|exists:services,id',
             'frequency'      => 'required|string|max:50',
             'sms_opt_in'     => 'nullable|boolean',
             'message'        => 'nullable|string', // অপশনাল করা হয়েছে
         ]);
 
         // ২. ডাটাবেজের 'name' কলামের জন্য ফার্স্ট ও লাস্ট নেম যুক্ত করা
-        $fullName = $validatedData['first_name'] . ' ' . $validatedData['last_name'];
+        $fullName = trim($validatedData['first_name'] . ' ' . ($validatedData['last_name'] ?? ''));
 
         // ৩. ডাটাবেজে সেভ করার জন্য অ্যারে তৈরি
         $insertData = [
             'name'           => $fullName,
-            'email'          => $validatedData['email'],
+            'email'          => $validatedData['email'] ?? '', // column is NOT NULL
             'phone'          => $validatedData['phone'],
-            'interest'       => $validatedData['interest'],
-            'zip_code'       => $validatedData['zip_code'],
-            'street_address' => $validatedData['street_address'],
-            'apartment'      => $validatedData['apartment'],
+            'interest'       => $validatedData['interest'] ?? null,
+            'zip_code'       => $validatedData['zip_code'] ?? null,
+            'street_address' => $validatedData['street_address'] ?? null,
+            'apartment'      => $validatedData['apartment'] ?? null,
             'frequency'      => $validatedData['frequency'],
             'sms_opt_in'     => $request->has('sms_opt_in') ? 1 : 0, // চেকড থাকলে ১, না থাকলে ০
-            'message'        => $validatedData['message'],
+            'message'        => $validatedData['message'] ?? null,
         ];
 
         // ৪. ডাটাবেজে ইনসার্ট
@@ -178,11 +178,17 @@ class HomeController extends Controller
 
         // ৫. মেইল পাঠানো
         try {
-            $adminMail = env('MAIL_FROM_ADDRESS');
-            Mail::to($adminMail)->send(new ContactMessageMail($messageData));
-            Mail::to($messageData->email)->send(new SenderConfirmationMail($messageData));
+            Mail::to(config('mail.from.address'))->send(new ContactMessageMail($messageData));
         } catch (\Exception $e) {
-            // মেইল সার্ভারে সমস্যা হলেও যেন ফর্ম সাবমিট আটকে না যায়
+            report($e);
+        }
+
+        if ($messageData->email) {
+            try {
+                Mail::to($messageData->email)->send(new SenderConfirmationMail($messageData));
+            } catch (\Exception $e) {
+                report($e);
+            }
         }
 
         // AJAX এর জন্য JSON রেসপন্স
